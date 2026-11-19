@@ -1,0 +1,142 @@
+# Système de Prédiction des Performances Académiques par Machine Learning
+## Projet de Fin d'Année (PFA) — EMSI 2025/2026
+
+![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.9-orange.svg)
+![Status](https://img.shields.io/badge/Status-Week%201%20%26%202%20Completed-brightgreen.svg)
+![Institution](https://img.shields.io/badge/EMSI-DSIC%205ème%20Année-purple.svg)
+
+Ce projet consiste à concevoir, modéliser et développer une application d'intelligence artificielle (Machine Learning) permettant d'estimer de manière précoce et interprétable le niveau de performance académique d'un étudiant (**Faible**, **Moyen**, **Élevé**) à partir de son profil socio-éducatif, de ses habitudes de travail et de son assiduité.
+
+---
+
+## 👨‍🎓 Informations Générales & Encadrement
+* **Établissement :** École Marocaine des Sciences de l'Ingénieur (EMSI)
+* **Filière / Niveau :** Ingénierie DSIC — 5ème Année (2025/2026)
+* **Étudiant :** Amchich El mehdi
+* **Superviseur / Encadrante Académique :** Mme FARIS SOPHIA (sophiafaris833@gmail.com)
+* **Durée du Projet :** 7 semaines
+
+---
+
+## 📅 État d'Avancement du Projet (Planning 7 Semaines)
+
+| Semaine | Thématique & Tâches | Livrables Attendus | Statut |
+| :---: | :--- | :--- | :---: |
+| **S1** | **Analyse et spécification :** Étude du sujet, besoins fonctionnels/non-fonctionnels, choix du dataset, diagrammes UML, choix des technologies, maquettes UI, cahier des charges. | Cahier des charges validé, diagrammes UML, maquettes. | **Validé ✅** |
+| **S2** | **Préparation des données :** Dépôt Git structuré, import du dataset UCI, audit de qualité, encodage catégoriel, discrétisation de la cible en 3 classes, gestion anti-fuite de données (G1/G2). | Jeux de données nettoyés, notebook exécuté, dépôt structuré. | **Validé ✅** |
+| **S3** | **Analyse exploratoire (EDA) :** Statistiques descriptives, corrélations, visualisations graphiques, détection des facteurs d'influence. | Notebook d'EDA avec graphiques et interprétations. | *À venir* |
+| **S4** | **Entraînement des modèles :** Séparation train/test, régression logistique, Random Forest, validation croisée, tuning d'hyperparamètres. | Modèles entraînés, notebook d'expérimentation. | *À venir* |
+| **S5** | **Évaluation et sélection :** Accuracy, précision, rappel, F1-score macro, matrices de confusion, feature importance, sauvegarde modèle. | Tableau comparatif, modèle sauvegardé (.joblib). | *À venir* |
+| **S6** | **Développement de l'application :** Interface Streamlit interactive, validation de saisie, probabilités par classe, explicabilité. | Application web fonctionnelle de bout en bout. | *À venir* |
+| **S7** | **Finalisation & Rapport :** Analyse des limites et éthique, documentation, rapport PFA final, soutenance PPT. | Rapport PFA complet, présentation PPT. | *À venir* |
+
+---
+
+## 📁 Architecture du Répertoire
+
+```text
+pfa/
+├── FICHE_SIGNALÉTIQUE.pdf              # Cahier des charges officiel de l'école (EMSI)
+├── README.md                           # Documentation générale du projet
+├── requirements.txt                    # Liste des dépendances Python versionnées
+├── .gitignore                          # Fichiers et dossiers exclus du versionnement
+│
+├── data/                               # Données du projet
+│   ├── raw/                            # Jeux de données bruts officiels (UCI ML)
+│   │   ├── student-mat.csv             # Cohorte Mathématiques (395 lignes, 33 colonnes)
+│   │   ├── student-por.csv             # Cohorte Portugais (649 lignes, 33 colonnes)
+│   │   └── student.txt                 # Métadonnées et dictionnaire des variables
+│   └── processed/                      # Données nettoyées et préparées pour le ML
+│       ├── student_mat_cleaned.csv     # Données avec variable cible à 3 classes
+│       ├── student_mat_early_features.csv # Scénario A (Sans G1/G2 - Anti-fuite)
+│       ├── train_mat_early.csv         # Split d'entraînement stratifié (80%)
+│       ├── test_mat_early.csv          # Split de test stratifié (20%)
+│       └── ...
+│
+├── notebooks/                          # Notebooks Jupyter interactifs
+│   └── 01_data_preprocessing.ipynb    # Prétraitement complet exécuté et documenté
+│
+├── src/                                # Code source Python modulaire
+│   ├── __init__.py                     # Package initialization
+│   ├── data_loader.py                  # Module de chargement, détection séparateur, audit
+│   └── preprocessing.py                # Pipeline de nettoyage, encodage, standardisation, split
+│
+├── docs/                               # Documents de spécification et conception
+│   ├── cahier_des_charges_semaine1.md  # Cahier des charges et spécifications détaillées (S1)
+│   ├── uml_et_architecture.md          # Diagrammes UML (Cas d'utilisation, Séquence, Pipeline)
+│   └── maquettes_interface.md          # Maquettes graphiques et wireframes de l'application
+│
+├── reports/                            # Rapports techniques d'étape
+│   └── rapport_semaine2_preparation_donnees.md # Rapport de synthèse de la Semaine 2
+│
+└── scripts/                            # Scripts utilitaires
+    ├── download_data.py                # Téléchargement automatisé des datasets UCI
+    └── build_and_execute_notebook.py   # Générateur et exécuteur du notebook
+```
+
+---
+
+## 🚀 Installation et Prise en Main
+
+### 1. Cloner ou ouvrir le projet
+```bash
+git clone <url-du-depot>
+cd pfa
+```
+
+### 2. Créer un environnement virtuel Python
+```bash
+# Avec uv (recommandé pour la rapidité)
+uv venv .venv --python 3.11
+source .venv/bin/activate        # Linux/macOS
+.venv\Scripts\activate           # Windows
+
+# Ou avec le module standard venv
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### 3. Installer les dépendances
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Télécharger les données et exécuter le pipeline de prétraitement
+```bash
+python scripts/download_data.py
+python src/preprocessing.py
+```
+
+### 5. Consulter le Notebook de Prétraitement
+Ouvrir `notebooks/01_data_preprocessing.ipynb` directement dans VS Code ou lancer Jupyter :
+```bash
+jupyter notebook notebooks/01_data_preprocessing.ipynb
+```
+
+---
+
+## 🎯 Synthèse des Réalisations Semaines 1 & 2
+
+### Semaine 1 — Analyse & Spécification
+* **Cahier des charges exhaustif :** Définition des besoins fonctionnels (BF1 à BF8) et non-fonctionnels (BNF1 à BNF7, dont un temps de réponse $< 3\text{s}$).
+* **Choix justifié du dataset :** Sélection du dataset reconnu mondialement *Student Performance* (UCI ML, Cortez & Silva, 2008), 33 attributs.
+* **Modélisation UML complète :**
+  - Diagramme de Cas d'Utilisation (acteurs Étudiant, Enseignant, Data Scientist).
+  - Diagramme de Séquence (requête de prédiction, validation, inférence, probabilités, explicabilité).
+  - Diagramme d'Activité (pipeline de transformation de bout en bout).
+  - Diagramme de Composants (architecture en 4 couches modulaires).
+* **Maquettes d'interface :** Wireframes structurés pour les 4 pages de la future application Streamlit.
+
+### Semaine 2 — Préparation des Données
+* **Structure de projet professionnelle :** Mise en place d'un dépôt Git structuré avec code source modulaire dans `src/`.
+* **Qualité des données validée :** Aucune valeur manquante ni doublon.
+* **Variable cible à 3 classes discrétisée :**
+  - **Faible :** Note finale $G_3 < 10/20$ ($32.9\%$).
+  - **Moyen :** $10 \le G_3 < 14/20$ ($41.8\%$).
+  - **Élevé :** $G_3 \ge 14/20$ ($25.3\%$).
+* **Gestion du risque de fuite de données (*Data Leakage*) :**
+  - Mise en évidence de la très forte corrélation entre les notes semestrielles ($G_1, G_2$) et $G_3$ ($r=0.905$ pour $G_2$).
+  - Création de deux pipelines étanches : **Scénario A (Early Detection sans G1/G2)** et **Scénario B (Full Features avec G1/G2)**.
+* **Encodage & Normalisation :** Encodage binaire (0/1), One-Hot Encoding (`drop_first=True`) et standardisation continue (`StandardScaler`).
+* **Notebook Jupyter exécuté :** `notebooks/01_data_preprocessing.ipynb` généré avec l'ensemble des outputs et statistiques intégrés.
