@@ -3,7 +3,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.9-orange.svg)
-![Status](https://img.shields.io/badge/Status-Week%201%20%26%202%20Completed-brightgreen.svg)
+![Status](https://img.shields.io/badge/Status-Weeks%201--3%20Completed-brightgreen.svg)
 ![Institution](https://img.shields.io/badge/EMSI-DSIC%205ème%20Année-purple.svg)
 
 Ce projet consiste à concevoir, modéliser et développer une application d'intelligence artificielle (Machine Learning) permettant d'estimer de manière précoce et interprétable le niveau de performance académique d'un étudiant (**Faible**, **Moyen**, **Élevé**) à partir de son profil socio-éducatif, de ses habitudes de travail et de son assiduité.
@@ -25,7 +25,7 @@ Ce projet consiste à concevoir, modéliser et développer une application d'int
 | :---: | :--- | :--- | :---: |
 | **S1** | **Analyse et spécification :** Étude du sujet, besoins fonctionnels/non-fonctionnels, choix du dataset, diagrammes UML, choix des technologies, maquettes UI, cahier des charges. | Cahier des charges validé, diagrammes UML, maquettes. | **Validé ✅** |
 | **S2** | **Préparation des données :** Dépôt Git structuré, import du dataset UCI, audit de qualité, encodage catégoriel, discrétisation de la cible en 3 classes, gestion anti-fuite de données (G1/G2). | Jeux de données nettoyés, notebook exécuté, dépôt structuré. | **Validé ✅** |
-| **S3** | **Analyse exploratoire (EDA) :** Statistiques descriptives, corrélations, visualisations graphiques, détection des facteurs d'influence. | Notebook d'EDA avec graphiques et interprétations. | *À venir* |
+| **S3** | **Analyse exploratoire (EDA) :** Statistiques descriptives, corrélations, visualisations graphiques, détection des facteurs d'influence et du déséquilibre. | Notebook d'EDA avec graphiques et interprétations. | **Validé ✅** |
 | **S4** | **Entraînement des modèles :** Séparation train/test, régression logistique, Random Forest, validation croisée, tuning d'hyperparamètres. | Modèles entraînés, notebook d'expérimentation. | *À venir* |
 | **S5** | **Évaluation et sélection :** Accuracy, précision, rappel, F1-score macro, matrices de confusion, feature importance, sauvegarde modèle. | Tableau comparatif, modèle sauvegardé (.joblib). | *À venir* |
 | **S6** | **Développement de l'application :** Interface Streamlit interactive, validation de saisie, probabilités par classe, explicabilité. | Application web fonctionnelle de bout en bout. | *À venir* |
@@ -55,24 +55,31 @@ pfa/
 │       └── ...
 │
 ├── notebooks/                          # Notebooks Jupyter interactifs
-│   └── 01_data_preprocessing.ipynb    # Prétraitement complet exécuté et documenté
+│   ├── 01_data_preprocessing.ipynb     # Prétraitement complet exécuté et documenté (S2)
+│   └── 02_exploratory_data_analysis.ipynb # Notebook d'EDA avec graphiques embarqués (S3)
 │
 ├── src/                                # Code source Python modulaire
 │   ├── __init__.py                     # Package initialization
 │   ├── data_loader.py                  # Module de chargement, détection séparateur, audit
-│   └── preprocessing.py                # Pipeline de nettoyage, encodage, standardisation, split
+│   ├── preprocessing.py                # Pipeline de nettoyage, encodage, standardisation, split
+│   └── eda.py                          # Statistiques descriptives, déséquilibre et graphiques EDA
 │
 ├── docs/                               # Documents de spécification et conception
 │   ├── cahier_des_charges_semaine1.md  # Cahier des charges et spécifications détaillées (S1)
 │   ├── uml_et_architecture.md          # Diagrammes UML (Cas d'utilisation, Séquence, Pipeline)
+│   ├── diagrammes.html                 # Rendu HTML interactif des diagrammes
+│   ├── diagrammes.pdf                  # Export PDF des diagrammes UML & Architecture
 │   └── maquettes_interface.md          # Maquettes graphiques et wireframes de l'application
 │
-├── reports/                            # Rapports techniques d'étape
-│   └── rapport_semaine2_preparation_donnees.md # Rapport de synthèse de la Semaine 2
+├── reports/                            # Rapports techniques d'étape et figures
+│   ├── figures/                        # Planches graphiques haute résolution (EDA)
+│   ├── rapport_semaine2_preparation_donnees.md # Rapport de synthèse de la Semaine 2
+│   └── rapport_semaine3_eda.md         # Rapport de synthèse EDA de la Semaine 3
 │
 └── scripts/                            # Scripts utilitaires
     ├── download_data.py                # Téléchargement automatisé des datasets UCI
-    └── build_and_execute_notebook.py   # Générateur et exécuteur du notebook
+    ├── build_and_execute_notebook.py   # Générateur et exécuteur du notebook S2
+    └── build_and_execute_eda_notebook.py # Générateur et exécuteur du notebook EDA S3
 ```
 
 ---

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagrammes UML &amp; Architecture — PFA EMSI 2025/2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      securityLevel: 'loose',
+      flowchart: { curve: 'basis', useMaxWidth: true },
+      sequence: { useMaxWidth: true }
+    });
+  </script>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), #1e3a8a);
+      color: #fff;
+      padding: 22px 28px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    header h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.45rem;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.9rem;
+    }
+    .btn-print {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-print:hover { opacity: 0.92; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    .card h2 {
+      margin-top: 0;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      font-size: 1.15rem;
+    }
+    .card p.desc {
+      color: var(--muted);
+      margin-top: 4px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      overflow: visible;
+      padding: 6px 0;
+    }
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; padding: 0; }
+      .btn-print { display: none; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Diagrammes UML &amp; Architecture — PFA (Semaines 1 &amp; 2)</h1>
+        <p><strong>Projet :</strong> Prédiction des Performances Académiques par ML &nbsp;|&nbsp; <strong>Étudiant :</strong> Amchich El mehdi (DSIC 5 — EMSI) &nbsp;|&nbsp; <strong>Encadrante :</strong> Mme FARIS SOPHIA</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">Imprimer / Exporter PDF</button>
+    </header>
+
+    <section class="card">
+      <h2>1. Diagramme de Cas d'Utilisation (Use Case UML)</h2>
+      <p class="desc">Interactions entre les acteurs (Étudiant, Conseiller Pédagogique/Enseignant, Data Scientist) et les fonctionnalités du système.</p>
+      <div class="mermaid">
+flowchart LR
+    subgraph Acteurs
+        User(["👤 Étudiant / Utilisateur"])
+        Prof(["👨‍🏫 Conseiller Pédagogique / Enseignant"])
+        Admin(["💻 Data Scientist / Développeur"])
+    end
+
+    subgraph System["Système de Prédiction des Performances Académiques"]
+        UC1["UC1 : Consulter la présentation et l'avertissement éthique"]
+        UC2["UC2 : Saisir les indicateurs d'un profil étudiant"]
+        UC3["UC3 : Valider les plages et formats de saisie"]
+        UC4["UC4 : Obtenir la prédiction (Faible / Moyen / Élevé)"]
+        UC5["UC5 : Visualiser les probabilités par classe"]
+        UC6["UC6 : Consulter l'importance des variables"]
+        UC7["UC7 : Explorer les données et statistiques (EDA)"]
+        UC8["UC8 : Comparer les performances des modèles ML"]
+        UC9["UC9 : Entraîner et sauvegarder les modèles"]
+    end
+
+    User --> UC1
+    User --> UC2
+    User --> UC4
+    User --> UC5
+
+    Prof --> UC1
+    Prof --> UC2
+    Prof --> UC4
+    Prof --> UC5
+    Prof --> UC6
+    Prof --> UC7
+
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC9
+
+    UC2 -.->|include| UC3
+    UC4 -.->|include| UC5
+    UC4 -.->|extend| UC6
+      </div>
+    </section>
+
+    <section class="card page-break">
+      <h2>2. Diagramme de Séquence (Flux de Prédiction en Temps Réel)</h2>
+      <p class="desc">Chronologie des échanges entre l'interface Streamlit, le validateur, le pipeline de prétraitement, le modèle Scikit-Learn et l'explicabilité.</p>
+      <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur / Enseignant
+    participant UI as Interface Streamlit
+    participant Val as Validateur de Saisie
+    participant Pre as Pipeline Preprocessing
+    participant Model as Modèle ML (Scikit-Learn)
+    participant Exp as Moteur d'Explicabilité
+
+    U->>UI: Renseigne les champs (âge, absences, étude, échecs, famille...)
+    U->>UI: Clique sur "Prédire la Performance"
+    
+    UI->>Val: Valider les données du formulaire
+    alt Données invalides (champ manquant ou hors plage)
+        Val-->>UI: Erreur de validation (ex: absences négatives ou âge hors plage)
+        UI-->>U: Affiche un message d'alerte rouge explicite
+    else Données conformes
+        Val-->>UI: Données validées avec succès
+        UI->>Pre: Transmettre le dictionnaire d'entrée
+        Pre->>Pre: Encodage binaire (sex, address, internet...)
+        Pre->>Pre: One-Hot Encoding (Mjob, Fjob, reason, guardian)
+        Pre->>Pre: Standardisation continue (age, absences)
+        Pre-->>UI: Vecteur de features prêt (1 x N_features)
+        
+        UI->>Model: predict(X_vector) et predict_proba(X_vector)
+        Model-->>UI: Renvoie la classe {Faible/Moyen/Élevé} et les probabilités
+        
+        UI->>Exp: get_feature_contributions(X_vector)
+        Exp-->>UI: Principaux facteurs d'impact (positifs / négatifs)
+        
+        UI-->>U: Affiche le résultat en moins de 3 secondes
+    end
+      </div>
+    </section>
+
+    <section class="card page-break">
+      <h2>3. Diagramme d'Activité (Pipeline de Préparation des Données — Semaine 2)</h2>
+      <p class="desc">Enchaînement complet du nettoyage, de la discrétisation en 3 classes, de l'isolation anti-fuite (G1/G2) et du découpage stratifié.</p>
+      <div class="mermaid">
+flowchart LR
+    subgraph P1["Phase 1 : Ingestion &amp; Audit"]
+        direction TB
+        Start((●)) --> S1["1. Chargement Brut<br/>student-mat &amp; student-por"]
+        S1 --> S2["2. Audit Qualité<br/>Séparateur (;) &amp; UTF-8"]
+        S2 --> S3["3. Intégrité<br/>0 NaN &amp; 0 doublon"]
+        S3 --> S4["4. Discrétisation G3<br/>Faible / Moyen / Élevé"]
+    end
+
+    subgraph P2["Phase 2 : Traitement Anti-Fuite &amp; Export"]
+        direction TB
+        Fork{"5. Gestion Anti-Fuite<br/>(Data Leakage)"}
+        Fork -->|"Précoce"| ScA["Scénario A<br/>Sans G1 et G2"]
+        Fork -->|"Semestriel"| ScB["Scénario B<br/>Avec G1 et G2"]
+        ScA --> S6["6. Encodage Catégoriel<br/>Binaire + One-Hot"]
+        ScB --> S6
+        S6 --> S7["7. Normalisation<br/>StandardScaler"]
+        S7 --> S8["8. Split Stratifié<br/>Train 80% / Test 20%"]
+        S8 --> S9["9. Sauvegarde<br/>data/processed/"]
+        S9 --> EndNode(((◎)))
+    end
+
+    S4 --> Fork
+      </div>
+    </section>
+
+    <section class="card page-break">
+      <h2>4. Diagramme de Composants &amp; Architecture en 4 Couches</h2>
+      <p class="desc">Découplage modulaire entre données, modèles ML, couche de validation et interface Streamlit.</p>
+      <div class="mermaid">
+flowchart TD
+    subgraph DataLayer["1. Couche Données (Data Layer)"]
+        CSV_RAW["data/raw/ : student-mat.csv et student-por.csv"]
+        LOADER["src/data_loader.py : Chargement, Séparateur, Audit"]
+        CSV_PROC["data/processed/ : cleaned.csv, train et test"]
+    end
+
+    subgraph CoreML["2. Couche Métier & ML (Core ML Layer)"]
+        PREPROC["src/preprocessing.py : Nettoyage, Encodage, Scaling, Split"]
+        MODELS["models/ : logistic_regression.joblib et random_forest.joblib"]
+        EVAL["src/evaluation.py : Accuracy, F1-macro, Matrice de confusion"]
+    end
+
+    subgraph ServiceLayer["3. Couche Contrôle & Validation (Service Layer)"]
+        INPUT_VAL["Validateur de Formulaire (Types et bornes)"]
+        INFERENCE["Moteur d'Inférence (Prédiction, Probabilités, Explicabilité)"]
+    end
+
+    subgraph PresentationLayer["4. Couche Présentation (Streamlit UI Layer)"]
+        APP["app.py : Application Streamlit Multi-Pages"]
+        P_HOME["Page Accueil"]
+        P_PRED["Page Prédiction"]
+        P_EDA["Page EDA"]
+        P_MODEL["Page Benchmark ML"]
+    end
+
+    CSV_RAW --> LOADER
+    LOADER --> PREPROC
+    PREPROC --> CSV_PROC
+    CSV_PROC --> EVAL
+    PREPROC --> MODELS
+    MODELS --> INFERENCE
+    
+    APP --> P_HOME
+    APP --> P_PRED
+    APP --> P_EDA
+    APP --> P_MODEL
+    
+    P_PRED --> INPUT_VAL
+    INPUT_VAL --> INFERENCE
+    INFERENCE --> P_PRED
+      </div>
+    </section>
+
+    <section class="card page-break">
+      <h2>5. Chaîne des Besoins Fonctionnels</h2>
+      <p class="desc">Vue synthétique du flux fonctionnel du système (BF1 à BF8).</p>
+      <div class="mermaid">
+flowchart TD
+    subgraph Etape1["Acquisition &amp; Préparation"]
+        BF1["BF1 : Ingestion &amp; Nettoyage CSV"] --> BF2["BF2 : Discrétisation Cible (3 classes)"]
+        BF2 --> BF3["BF3 : Gestion Anti-Fuite (G1 / G2)"]
+        BF3 --> BF4["BF4 : Analyse Exploratoire (EDA)"]
+    end
+    subgraph Etape2["Modélisation &amp; Application"]
+        BF5["BF5 : Entraînement &amp; Benchmark ML"] --> BF6["BF6 : Formulaire &amp; Validation"]
+        BF6 --> BF7["BF7 : Inférence &amp; Probabilités"]
+        BF7 --> BF8["BF8 : Explicabilité Pédagogique"]
+    end
+    BF4 --> BF5
+      </div>
+    </section>
+
+    <section class="card page-break">
+      <h2>6. Répartition des Classes Cibles (Cohorte Mathématiques, N = 395)</h2>
+      <p class="desc">Distribution équilibrée obtenue après discrétisation de la note finale G3 selon les seuils EMSI.</p>
+      <div class="mermaid" style="max-width: 650px; margin: 0 auto;">
+pie title Classes Cibles (Maths, N=395)
+    "Moyen (10 à 13 / 20)" : 165
+    "Faible (inf. à 10 / 20)" : 130
+    "Élevé (≥ 14 / 20)" : 100
+      </div>
+    </section>
+  </div>
+</body>
+</html>
