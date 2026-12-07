@@ -60,27 +60,293 @@ def render_ethical_notice() -> None:
     )
 
 
-def page_home() -> None:
-    st.title("🎓 Système de Prédiction des Performances Académiques par Machine Learning")
+def apply_app_styles() -> None:
     st.markdown(
-        "**Projet de Fin d'Année (PFA) 2025–2026** | **Filière :** DSIC — 5ème Année | "
-        "**Établissement :** École Marocaine des Sciences de l'Ingénieur (EMSI)  \n"
-        "**Étudiant :** Amchich El mehdi | **Encadrante académique :** Mme FARIS SOPHIA"
+        """
+        <style>
+        :root {
+            --navy: #10243a;
+            --navy-soft: #1b3853;
+            --turquoise: #0e9f9a;
+            --turquoise-dark: #087c78;
+            --ink: #1d2b3a;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --surface: #ffffff;
+            --canvas: #f5f8fb;
+        }
+
+        html, body, [class*="st-"], [class*="css"] {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .stApp, [data-testid="stAppViewContainer"] {
+            background: var(--canvas);
+            color: var(--ink);
+        }
+        [data-testid="stHeader"] {
+            background: rgba(245, 248, 251, 0.92);
+        }
+        [data-testid="stSidebar"] {
+            background: var(--navy);
+            border-right: 1px solid #253d53;
+        }
+        [data-testid="stSidebar"] > div:first-child {
+            background: var(--navy);
+        }
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+        [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] h1,
+        [data-testid="stSidebar"] h2,
+        [data-testid="stSidebar"] h3,
+        [data-testid="stSidebar"] span {
+            color: #e8f0f7;
+        }
+        [data-testid="stSidebar"] h1 {
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] > label {
+            color: #9fb3c6;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label {
+            padding: 0.55rem 0.65rem;
+            border-radius: 0.6rem;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label:hover {
+            background: var(--navy-soft);
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label p {
+            font-weight: 600;
+        }
+        [data-testid="stMain"] .block-container {
+            max-width: 1440px;
+            padding-top: 2.2rem;
+            padding-bottom: 3rem;
+        }
+        h1, h2, h3 {
+            color: var(--navy);
+            letter-spacing: -0.025em;
+        }
+        [data-testid="stMetric"] {
+            min-height: 112px;
+            padding: 1rem 1.15rem;
+            border: 1px solid var(--line);
+            border-radius: 0.9rem;
+            background: var(--surface);
+            box-shadow: 0 5px 18px rgba(16, 36, 58, 0.045);
+        }
+        [data-testid="stMetricLabel"] p {
+            color: var(--muted);
+            font-weight: 600;
+        }
+        [data-testid="stMetricValue"] {
+            color: var(--navy);
+            font-weight: 750;
+        }
+        [data-testid="stMetricDelta"] {
+            color: var(--turquoise-dark);
+        }
+        [data-testid="stForm"] {
+            padding: 1.25rem;
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            background: var(--surface);
+            box-shadow: 0 8px 26px rgba(16, 36, 58, 0.045);
+        }
+        [data-testid="stTabs"] button[role="tab"] {
+            font-weight: 650;
+        }
+        [data-testid="stTextInput"] input,
+        [data-testid="stNumberInput"] input,
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+            border-radius: 0.55rem;
+        }
+        [data-testid="stDataFrame"], [data-testid="stTable"] {
+            border: 1px solid var(--line);
+            border-radius: 0.8rem;
+            overflow: hidden;
+            background: var(--surface);
+        }
+        div.stButton > button[kind="primary"],
+        div[data-testid="stFormSubmitButton"] > button[kind="primary"] {
+            border: 0;
+            border-radius: 0.65rem;
+            background: var(--turquoise);
+            font-weight: 700;
+        }
+        div.stButton > button[kind="primary"]:hover,
+        div[data-testid="stFormSubmitButton"] > button[kind="primary"]:hover {
+            background: var(--turquoise-dark);
+        }
+        .page-heading {
+            margin: 0 0 1.6rem;
+            padding: 0 0 1.15rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .page-eyebrow {
+            margin: 0 0 0.35rem;
+            color: var(--turquoise-dark);
+            font-size: 0.75rem;
+            font-weight: 750;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .page-heading h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 3vw, 2.35rem);
+            line-height: 1.2;
+        }
+        .page-heading p:last-child {
+            margin: 0.55rem 0 0;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+        .home-hero {
+            margin-bottom: 1.5rem;
+            padding: clamp(1.5rem, 4vw, 2.8rem);
+            border: 1px solid #d5e7e9;
+            border-radius: 1.2rem;
+            background: linear-gradient(120deg, #ffffff 0%, #e8f7f6 100%);
+            box-shadow: 0 12px 32px rgba(16, 36, 58, 0.06);
+        }
+        .home-hero .page-eyebrow {
+            margin-bottom: 0.7rem;
+        }
+        .home-hero h1 {
+            max-width: 900px;
+            margin: 0;
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            line-height: 1.12;
+        }
+        .home-hero .hero-description {
+            max-width: 780px;
+            margin: 1rem 0 1.15rem;
+            color: #475569;
+            font-size: 1.08rem;
+            line-height: 1.65;
+        }
+        .hero-meta {
+            color: #526579;
+            font-size: 0.88rem;
+            line-height: 1.8;
+        }
+        .feature-card, .grade-card {
+            height: 100%;
+            padding: 1.25rem;
+            border: 1px solid var(--line);
+            border-radius: 0.9rem;
+            background: var(--surface);
+            box-shadow: 0 6px 20px rgba(16, 36, 58, 0.045);
+        }
+        .feature-icon {
+            display: inline-flex;
+            width: 2.5rem;
+            height: 2.5rem;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+            border-radius: 0.7rem;
+            background: #e6f6f5;
+            font-size: 1.25rem;
+        }
+        .feature-card h3, .grade-card h3 {
+            margin: 0 0 0.55rem;
+            font-size: 1.08rem;
+        }
+        .feature-card p, .grade-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .grade-card {
+            border-top: 3px solid var(--turquoise);
+        }
+        .grade-card.grade-low { border-top-color: #dc5a5a; }
+        .grade-card.grade-mid { border-top-color: #e5a331; }
+        @media (max-width: 768px) {
+            [data-testid="stMain"] .block-container {
+                padding: 1.2rem 1rem 2rem;
+            }
+            [data-testid="stForm"] {
+                padding: 0.8rem;
+            }
+            .feature-card, .grade-card {
+                margin-bottom: 0.75rem;
+            }
+            [data-testid="stSidebar"] {
+                border-right: 0;
+            }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
     )
-    st.divider()
+
+
+def render_page_header(eyebrow: str, title: str, description: str) -> None:
+    st.markdown(
+        f"""
+        <header class="page-heading">
+            <p class="page-eyebrow">{eyebrow}</p>
+            <h1>{title}</h1>
+            <p>{description}</p>
+        </header>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def page_home() -> None:
+    st.markdown(
+        """
+        <section class="home-hero">
+            <p class="page-eyebrow">PFA EMSI · DSIC 5 · 2025–2026</p>
+            <h1>🎓 Comprendre et anticiper les performances académiques</h1>
+            <p class="hero-description">
+                Un espace d'exploration des données et des modèles de Machine Learning,
+                conçu pour étudier le repérage précoce et l'accompagnement pédagogique.
+            </p>
+            <div class="hero-meta">
+                École Marocaine des Sciences de l'Ingénieur (EMSI) ·
+                Étudiant : Amchich El mehdi · Encadrante : Mme FARIS SOPHIA
+            </div>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
 
     render_ethical_notice()
 
-    st.subheader("🎯 Objectif du Projet")
+    st.subheader("🎯 Objectif du projet")
     st.markdown(
-        """
-        Cette application estime le niveau de performance académique d'un étudiant selon **trois classes**
-        alignées sur le système de notation à 20 points :
-        - 🔴 **Faible ($G_3 < 10/20$)** : Risque d'échec ou de rattrapage.
-        - 🟠 **Moyen ($10 \\le G_3 \\le 13/20$)** : Validation standard (Passable / Assez bien).
-        - 🟢 **Élevé ($G_3 \\ge 14/20$)** : Excellence académique (Bien / Très bien).
-        """
+        "L'application estime un niveau de performance selon trois classes alignées sur le système de notation sur 20."
     )
+
+    grade1, grade2, grade3 = st.columns(3)
+    with grade1:
+        st.markdown(
+            '<div class="grade-card grade-low"><h3>🔴 Faible · G₃ &lt; 10/20</h3>'
+            '<p>Risque d’échec ou de rattrapage.</p></div>',
+            unsafe_allow_html=True,
+        )
+    with grade2:
+        st.markdown(
+            '<div class="grade-card grade-mid"><h3>🟠 Moyen · 10 ≤ G₃ ≤ 13/20</h3>'
+            '<p>Validation standard : Passable ou Assez bien.</p></div>',
+            unsafe_allow_html=True,
+        )
+    with grade3:
+        st.markdown(
+            '<div class="grade-card"><h3>🟢 Élevé · G₃ ≥ 14/20</h3>'
+            '<p>Excellence académique : Bien ou Très bien.</p></div>',
+            unsafe_allow_html=True,
+        )
 
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Cohorte Principale (Maths)", "395 élèves", "33 attributs")
@@ -88,20 +354,37 @@ def page_home() -> None:
     col3.metric("Modèles Comparés", "3 familles", "LogReg, RF, GB")
     col4.metric("Temps d'Inférence Cible", "< 3 secondes", "Temps réel")
 
-    st.subheader("🧭 Navigation")
-    st.markdown(
-        """
-        Utilisez le menu latéral à gauche pour explorer :
-        1. **🔮 Prédiction Individuelle** : Saisir un profil étudiant (avec validation stricte des entrées), obtenir la classe prédite, les probabilités et les facteurs explicatifs.
-        2. **📊 Exploration des Données (EDA)** : Consulter les statistiques descriptives, les distributions et les corrélations.
-        3. **📈 Synthèse & Comparatif Modèles** : Comparer les 5 métriques d'évaluation, les matrices de confusion, l'importance des variables et les limites du modèle.
-        """
-    )
+    st.subheader("🧭 Explorer l'application")
+    feature1, feature2, feature3 = st.columns(3)
+    with feature1:
+        st.markdown(
+            '<div class="feature-card"><span class="feature-icon">🔮</span>'
+            '<h3>Prédiction individuelle</h3><p>Simulez un profil étudiant et consultez la classe estimée, '
+            'les probabilités et les facteurs explicatifs.</p></div>',
+            unsafe_allow_html=True,
+        )
+    with feature2:
+        st.markdown(
+            '<div class="feature-card"><span class="feature-icon">📊</span>'
+            '<h3>Exploration des données</h3><p>Analysez les statistiques descriptives, les distributions '
+            'et les corrélations des deux cohortes.</p></div>',
+            unsafe_allow_html=True,
+        )
+    with feature3:
+        st.markdown(
+            '<div class="feature-card"><span class="feature-icon">📈</span>'
+            '<h3>Comparatif des modèles</h3><p>Comparez les métriques, matrices de confusion, '
+            'variables importantes et limites des modèles.</p></div>',
+            unsafe_allow_html=True,
+        )
 
 
 def page_prediction() -> None:
-    st.title("🔮 Simulateur de Prédiction Individuelle")
-    st.markdown("Renseignez les indicateurs d'un étudiant pour estimer son niveau de performance académique.")
+    render_page_header(
+        "Prédiction",
+        "🔮 Simulateur de prédiction individuelle",
+        "Renseignez les indicateurs d'un étudiant pour estimer son niveau de performance académique.",
+    )
 
     scenario_choice = st.radio(
         "Scénario de modélisation :",
@@ -227,7 +510,11 @@ def page_prediction() -> None:
 
 
 def page_eda() -> None:
-    st.title("📊 Analyse Exploratoire des Données (EDA)")
+    render_page_header(
+        "Exploration des données",
+        "📊 Analyse exploratoire des données",
+        "Consultez les statistiques descriptives, les distributions et les relations entre variables.",
+    )
     subject = st.selectbox("Cohorte à inspecter :", ["mat", "por"], format_func=lambda x: "Mathématiques (N=395)" if x == "mat" else "Portugais (N=649)")
     df = load_cleaned_data(subject)
 
@@ -254,7 +541,11 @@ def page_eda() -> None:
 
 
 def page_benchmark() -> None:
-    st.title("📈 Synthèse, Comparatif des Modèles & Limites")
+    render_page_header(
+        "Évaluation",
+        "📈 Synthèse et comparatif des modèles",
+        "Comparez les performances des modèles et consultez leurs limites et précautions d'usage.",
+    )
     df_comp = load_comparison_table()
     meta = get_cached_metadata()
 
@@ -298,7 +589,7 @@ def page_benchmark() -> None:
 
 
 def main() -> None:
-    st.sidebar.image("https://img.icons8.com/fluency/96/graduation-cap.png", width=64)
+    apply_app_styles()
     st.sidebar.title("PFA — EMSI DSIC 5")
     st.sidebar.caption("Amchich El mehdi | Encadrante : Mme FARIS SOPHIA")
 
