@@ -1,0 +1,688 @@
+{
+  "subject": "mat",
+  "class_names": [
+    "Faible (<10)",
+    "Moyen (10-13)",
+    "Élevé (≥14)"
+  ],
+  "best_selection": {
+    "early": {
+      "selected_model": "LogisticRegression",
+      "model_path": "C:\\Users\\hp\\Desktop\\pfa\\models\\best_model_early.joblib",
+      "metrics": {
+        "accuracy": 0.4684,
+        "precision_macro": 0.4582,
+        "recall_macro": 0.4507,
+        "f1_macro": 0.4518,
+        "f1_weighted": 0.4624,
+        "confusion_matrix": [
+          [
+            9,
+            13,
+            4
+          ],
+          [
+            8,
+            20,
+            5
+          ],
+          [
+            6,
+            6,
+            8
+          ]
+        ],
+        "classification_report": {
+          "Faible (<10)": {
+            "precision": 0.391304347826087,
+            "recall": 0.34615384615384615,
+            "f1-score": 0.3673469387755102,
+            "support": 26.0
+          },
+          "Moyen (10-13)": {
+            "precision": 0.5128205128205128,
+            "recall": 0.6060606060606061,
+            "f1-score": 0.5555555555555556,
+            "support": 33.0
+          },
+          "Élevé (≥14)": {
+            "precision": 0.47058823529411764,
+            "recall": 0.4,
+            "f1-score": 0.43243243243243246,
+            "support": 20.0
+          },
+          "accuracy": 0.46835443037974683,
+          "macro avg": {
+            "precision": 0.45823769864690583,
+            "recall": 0.4507381507381507,
+            "f1-score": 0.45177830892116605,
+            "support": 79.0
+          },
+          "weighted avg": {
+            "precision": 0.462136135094146,
+            "recall": 0.46835443037974683,
+            "f1-score": 0.4624430682296868,
+            "support": 79.0
+          }
+        }
+      },
+      "feature_names": [
+        "school",
+        "sex",
+        "age",
+        "address",
+        "famsize",
+        "Pstatus",
+        "Medu",
+        "Fedu",
+        "traveltime",
+        "studytime",
+        "failures",
+        "schoolsup",
+        "famsup",
+        "paid",
+        "activities",
+        "nursery",
+        "higher",
+        "internet",
+        "romantic",
+        "famrel",
+        "freetime",
+        "goout",
+        "Dalc",
+        "Walc",
+        "health",
+        "absences",
+        "Mjob_health",
+        "Mjob_other",
+        "Mjob_services",
+        "Mjob_teacher",
+        "Fjob_health",
+        "Fjob_other",
+        "Fjob_services",
+        "Fjob_teacher",
+        "reason_home",
+        "reason_other",
+        "reason_reputation",
+        "guardian_mother",
+        "guardian_other"
+      ],
+      "top_features": [
+        {
+          "feature": "failures",
+          "importance": 0.0989
+        },
+        {
+          "feature": "schoolsup",
+          "importance": 0.0756
+        },
+        {
+          "feature": "higher",
+          "importance": 0.0656
+        },
+        {
+          "feature": "Mjob_teacher",
+          "importance": 0.0509
+        },
+        {
+          "feature": "absences",
+          "importance": 0.0501
+        },
+        {
+          "feature": "Fjob_teacher",
+          "importance": 0.049
+        },
+        {
+          "feature": "Medu",
+          "importance": 0.0414
+        },
+        {
+          "feature": "goout",
+          "importance": 0.0378
+        },
+        {
+          "feature": "Walc",
+          "importance": 0.0349
+        },
+        {
+          "feature": "health",
+          "importance": 0.0312
+        },
+        {
+          "feature": "famsize",
+          "importance": 0.026
+        },
+        {
+          "feature": "Dalc",
+          "importance": 0.0236
+        },
+        {
+          "feature": "paid",
+          "importance": 0.0217
+        },
+        {
+          "feature": "traveltime",
+          "importance": 0.0216
+        },
+        {
+          "feature": "Mjob_other",
+          "importance": 0.0216
+        }
+      ]
+    },
+    "full": {
+      "selected_model": "GradientBoosting",
+      "model_path": "C:\\Users\\hp\\Desktop\\pfa\\models\\best_model_full.joblib",
+      "metrics": {
+        "accuracy": 0.8987,
+        "precision_macro": 0.905,
+        "recall_macro": 0.9006,
+        "f1_macro": 0.9025,
+        "f1_weighted": 0.8988,
+        "confusion_matrix": [
+          [
+            24,
+            2,
+            0
+          ],
+          [
+            3,
+            29,
+            1
+          ],
+          [
+            0,
+            2,
+            18
+          ]
+        ],
+        "classification_report": {
+          "Faible (<10)": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9056603773584906,
+            "support": 26.0
+          },
+          "Moyen (10-13)": {
+            "precision": 0.8787878787878788,
+            "recall": 0.8787878787878788,
+            "f1-score": 0.8787878787878788,
+            "support": 33.0
+          },
+          "Élevé (≥14)": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9,
+            "f1-score": 0.9230769230769231,
+            "support": 20.0
+          },
+          "accuracy": 0.8987341772151899,
+          "macro avg": {
+            "precision": 0.9050150629097997,
+            "recall": 0.9006216006216006,
+            "f1-score": 0.9025083930744309,
+            "support": 79.0
+          },
+          "weighted avg": {
+            "precision": 0.8994744244577689,
+            "recall": 0.8987341772151899,
+            "f1-score": 0.8988444085172054,
+            "support": 79.0
+          }
+        }
+      },
+      "feature_names": [
+        "school",
+        "sex",
+        "age",
+        "address",
+        "famsize",
+        "Pstatus",
+        "Medu",
+        "Fedu",
+        "traveltime",
+        "studytime",
+        "failures",
+        "schoolsup",
+        "famsup",
+        "paid",
+        "activities",
+        "nursery",
+        "higher",
+        "internet",
+        "romantic",
+        "famrel",
+        "freetime",
+        "goout",
+        "Dalc",
+        "Walc",
+        "health",
+        "absences",
+        "G1",
+        "G2",
+        "Mjob_health",
+        "Mjob_other",
+        "Mjob_services",
+        "Mjob_teacher",
+        "Fjob_health",
+        "Fjob_other",
+        "Fjob_services",
+        "Fjob_teacher",
+        "reason_home",
+        "reason_other",
+        "reason_reputation",
+        "guardian_mother",
+        "guardian_other"
+      ],
+      "top_features": [
+        {
+          "feature": "G2",
+          "importance": 0.8993
+        },
+        {
+          "feature": "G1",
+          "importance": 0.0279
+        },
+        {
+          "feature": "Fjob_other",
+          "importance": 0.0098
+        },
+        {
+          "feature": "studytime",
+          "importance": 0.0077
+        },
+        {
+          "feature": "absences",
+          "importance": 0.0071
+        },
+        {
+          "feature": "traveltime",
+          "importance": 0.0068
+        },
+        {
+          "feature": "age",
+          "importance": 0.0053
+        },
+        {
+          "feature": "Walc",
+          "importance": 0.0051
+        },
+        {
+          "feature": "activities",
+          "importance": 0.005
+        },
+        {
+          "feature": "famsize",
+          "importance": 0.004
+        },
+        {
+          "feature": "Medu",
+          "importance": 0.0038
+        },
+        {
+          "feature": "famrel",
+          "importance": 0.0034
+        },
+        {
+          "feature": "failures",
+          "importance": 0.0034
+        },
+        {
+          "feature": "schoolsup",
+          "importance": 0.0027
+        },
+        {
+          "feature": "address",
+          "importance": 0.0017
+        }
+      ]
+    }
+  },
+  "all_evaluations": {
+    "early": {
+      "LogisticRegression": {
+        "accuracy": 0.4684,
+        "precision_macro": 0.4582,
+        "recall_macro": 0.4507,
+        "f1_macro": 0.4518,
+        "f1_weighted": 0.4624,
+        "confusion_matrix": [
+          [
+            9,
+            13,
+            4
+          ],
+          [
+            8,
+            20,
+            5
+          ],
+          [
+            6,
+            6,
+            8
+          ]
+        ],
+        "classification_report": {
+          "Faible (<10)": {
+            "precision": 0.391304347826087,
+            "recall": 0.34615384615384615,
+            "f1-score": 0.3673469387755102,
+            "support": 26.0
+          },
+          "Moyen (10-13)": {
+            "precision": 0.5128205128205128,
+            "recall": 0.6060606060606061,
+            "f1-score": 0.5555555555555556,
+            "support": 33.0
+          },
+          "Élevé (≥14)": {
+            "precision": 0.47058823529411764,
+            "recall": 0.4,
+            "f1-score": 0.43243243243243246,
+            "support": 20.0
+          },
+          "accuracy": 0.46835443037974683,
+          "macro avg": {
+            "precision": 0.45823769864690583,
+            "recall": 0.4507381507381507,
+            "f1-score": 0.45177830892116605,
+            "support": 79.0
+          },
+          "weighted avg": {
+            "precision": 0.462136135094146,
+            "recall": 0.46835443037974683,
+            "f1-score": 0.4624430682296868,
+            "support": 79.0
+          }
+        }
+      },
+      "RandomForest": {
+        "accuracy": 0.4684,
+        "precision_macro": 0.4895,
+        "recall_macro": 0.4442,
+        "f1_macro": 0.4507,
+        "f1_weighted": 0.4589,
+        "confusion_matrix": [
+          [
+            9,
+            16,
+            1
+          ],
+          [
+            8,
+            21,
+            4
+          ],
+          [
+            4,
+            9,
+            7
+          ]
+        ],
+        "classification_report": {
+          "Faible (<10)": {
+            "precision": 0.42857142857142855,
+            "recall": 0.34615384615384615,
+            "f1-score": 0.3829787234042553,
+            "support": 26.0
+          },
+          "Moyen (10-13)": {
+            "precision": 0.45652173913043476,
+            "recall": 0.6363636363636364,
+            "f1-score": 0.5316455696202531,
+            "support": 33.0
+          },
+          "Élevé (≥14)": {
+            "precision": 0.5833333333333334,
+            "recall": 0.35,
+            "f1-score": 0.4375,
+            "support": 20.0
+          },
+          "accuracy": 0.46835443037974683,
+          "macro avg": {
+            "precision": 0.48947550034506554,
+            "recall": 0.4441724941724942,
+            "f1-score": 0.45070809767483616,
+            "support": 79.0
+          },
+          "weighted avg": {
+            "precision": 0.47942710380795134,
+            "recall": 0.46835443037974683,
+            "f1-score": 0.4588829190630252,
+            "support": 79.0
+          }
+        }
+      },
+      "GradientBoosting": {
+        "accuracy": 0.443,
+        "precision_macro": 0.4451,
+        "recall_macro": 0.4158,
+        "f1_macro": 0.41,
+        "f1_weighted": 0.4214,
+        "confusion_matrix": [
+          [
+            6,
+            17,
+            3
+          ],
+          [
+            6,
+            22,
+            5
+          ],
+          [
+            2,
+            11,
+            7
+          ]
+        ],
+        "classification_report": {
+          "Faible (<10)": {
+            "precision": 0.42857142857142855,
+            "recall": 0.23076923076923078,
+            "f1-score": 0.3,
+            "support": 26.0
+          },
+          "Moyen (10-13)": {
+            "precision": 0.44,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5301204819277109,
+            "support": 33.0
+          },
+          "Élevé (≥14)": {
+            "precision": 0.4666666666666667,
+            "recall": 0.35,
+            "f1-score": 0.4,
+            "support": 20.0
+          },
+          "accuracy": 0.4430379746835443,
+          "macro avg": {
+            "precision": 0.445079365079365,
+            "recall": 0.41581196581196583,
+            "f1-score": 0.4100401606425703,
+            "support": 79.0
+          },
+          "weighted avg": {
+            "precision": 0.4429897528631706,
+            "recall": 0.4430379746835443,
+            "f1-score": 0.42144273295714507,
+            "support": 79.0
+          }
+        }
+      }
+    },
+    "full": {
+      "LogisticRegression": {
+        "accuracy": 0.8608,
+        "precision_macro": 0.8618,
+        "recall_macro": 0.8676,
+        "f1_macro": 0.8645,
+        "f1_weighted": 0.8605,
+        "confusion_matrix": [
+          [
+            23,
+            3,
+            0
+          ],
+          [
+            3,
+            27,
+            3
+          ],
+          [
+            0,
+            2,
+            18
+          ]
+        ],
+        "classification_report": {
+          "Faible (<10)": {
+            "precision": 0.8846153846153846,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.8846153846153846,
+            "support": 26.0
+          },
+          "Moyen (10-13)": {
+            "precision": 0.84375,
+            "recall": 0.8181818181818182,
+            "f1-score": 0.8307692307692308,
+            "support": 33.0
+          },
+          "Élevé (≥14)": {
+            "precision": 0.8571428571428571,
+            "recall": 0.9,
+            "f1-score": 0.8780487804878049,
+            "support": 20.0
+          },
+          "accuracy": 0.8607594936708861,
+          "macro avg": {
+            "precision": 0.8618360805860806,
+            "recall": 0.8675990675990676,
+            "f1-score": 0.8644777986241401,
+            "support": 79.0
+          },
+          "weighted avg": {
+            "precision": 0.8605899638336346,
+            "recall": 0.8607594936708861,
+            "f1-score": 0.8604602560144395,
+            "support": 79.0
+          }
+        }
+      },
+      "RandomForest": {
+        "accuracy": 0.8861,
+        "precision_macro": 0.8925,
+        "recall_macro": 0.8971,
+        "f1_macro": 0.8933,
+        "f1_weighted": 0.8858,
+        "confusion_matrix": [
+          [
+            24,
+            2,
+            0
+          ],
+          [
+            5,
+            27,
+            1
+          ],
+          [
+            0,
+            1,
+            19
+          ]
+        ],
+        "classification_report": {
+          "Faible (<10)": {
+            "precision": 0.8275862068965517,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.8727272727272727,
+            "support": 26.0
+          },
+          "Moyen (10-13)": {
+            "precision": 0.9,
+            "recall": 0.8181818181818182,
+            "f1-score": 0.8571428571428571,
+            "support": 33.0
+          },
+          "Élevé (≥14)": {
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1-score": 0.95,
+            "support": 20.0
+          },
+          "accuracy": 0.8860759493670886,
+          "macro avg": {
+            "precision": 0.8925287356321839,
+            "recall": 0.897086247086247,
+            "f1-score": 0.8932900432900434,
+            "support": 79.0
+          },
+          "weighted avg": {
+            "precision": 0.8888258402444347,
+            "recall": 0.8860759493670886,
+            "f1-score": 0.8857800427420681,
+            "support": 79.0
+          }
+        }
+      },
+      "GradientBoosting": {
+        "accuracy": 0.8987,
+        "precision_macro": 0.905,
+        "recall_macro": 0.9006,
+        "f1_macro": 0.9025,
+        "f1_weighted": 0.8988,
+        "confusion_matrix": [
+          [
+            24,
+            2,
+            0
+          ],
+          [
+            3,
+            29,
+            1
+          ],
+          [
+            0,
+            2,
+            18
+          ]
+        ],
+        "classification_report": {
+          "Faible (<10)": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9056603773584906,
+            "support": 26.0
+          },
+          "Moyen (10-13)": {
+            "precision": 0.8787878787878788,
+            "recall": 0.8787878787878788,
+            "f1-score": 0.8787878787878788,
+            "support": 33.0
+          },
+          "Élevé (≥14)": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9,
+            "f1-score": 0.9230769230769231,
+            "support": 20.0
+          },
+          "accuracy": 0.8987341772151899,
+          "macro avg": {
+            "precision": 0.9050150629097997,
+            "recall": 0.9006216006216006,
+            "f1-score": 0.9025083930744309,
+            "support": 79.0
+          },
+          "weighted avg": {
+            "precision": 0.8994744244577689,
+            "recall": 0.8987341772151899,
+            "f1-score": 0.8988444085172054,
+            "support": 79.0
+          }
+        }
+      }
+    }
+  }
+}

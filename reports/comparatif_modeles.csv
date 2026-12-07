@@ -1,0 +1,7 @@
+Scénario,scenario_key,Modèle,CV F1-Macro,Accuracy,Précision (Macro),Rappel (Macro),F1-Score (Macro),F1-Score (Weighted),Temps (s)
+A — Détection Précoce (Sans G1/G2),early,LogisticRegression,0.4935,0.4684,0.4582,0.4507,0.4518,0.4624,16.098
+A — Détection Précoce (Sans G1/G2),early,RandomForest,0.5032,0.4684,0.4895,0.4442,0.4507,0.4589,41.431
+A — Détection Précoce (Sans G1/G2),early,GradientBoosting,0.5023,0.443,0.4451,0.4158,0.41,0.4214,13.052
+B — Suivi Semestriel (Avec G1/G2),full,LogisticRegression,0.8183,0.8608,0.8618,0.8676,0.8645,0.8605,0.927
+B — Suivi Semestriel (Avec G1/G2),full,RandomForest,0.8624,0.8861,0.8925,0.8971,0.8933,0.8858,37.696
+B — Suivi Semestriel (Avec G1/G2),full,GradientBoosting,0.8716,0.8987,0.905,0.9006,0.9025,0.8988,14.693

@@ -3,7 +3,8 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.9-orange.svg)
-![Status](https://img.shields.io/badge/Status-Weeks%201--3%20Completed-brightgreen.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.68-red.svg)
+![Status](https://img.shields.io/badge/Status-All%207%20Weeks%20Completed-brightgreen.svg)
 ![Institution](https://img.shields.io/badge/EMSI-DSIC%205ème%20Année-purple.svg)
 
 Ce projet consiste à concevoir, modéliser et développer une application d'intelligence artificielle (Machine Learning) permettant d'estimer de manière précoce et interprétable le niveau de performance académique d'un étudiant (**Faible**, **Moyen**, **Élevé**) à partir de son profil socio-éducatif, de ses habitudes de travail et de son assiduité.
@@ -26,10 +27,10 @@ Ce projet consiste à concevoir, modéliser et développer une application d'int
 | **S1** | **Analyse et spécification :** Étude du sujet, besoins fonctionnels/non-fonctionnels, choix du dataset, diagrammes UML, choix des technologies, maquettes UI, cahier des charges. | Cahier des charges validé, diagrammes UML, maquettes. | **Validé ✅** |
 | **S2** | **Préparation des données :** Dépôt Git structuré, import du dataset UCI, audit de qualité, encodage catégoriel, discrétisation de la cible en 3 classes, gestion anti-fuite de données (G1/G2). | Jeux de données nettoyés, notebook exécuté, dépôt structuré. | **Validé ✅** |
 | **S3** | **Analyse exploratoire (EDA) :** Statistiques descriptives, corrélations, visualisations graphiques, détection des facteurs d'influence et du déséquilibre. | Notebook d'EDA avec graphiques et interprétations. | **Validé ✅** |
-| **S4** | **Entraînement des modèles :** Séparation train/test, régression logistique, Random Forest, validation croisée, tuning d'hyperparamètres. | Modèles entraînés, notebook d'expérimentation. | *À venir* |
-| **S5** | **Évaluation et sélection :** Accuracy, précision, rappel, F1-score macro, matrices de confusion, feature importance, sauvegarde modèle. | Tableau comparatif, modèle sauvegardé (.joblib). | *À venir* |
-| **S6** | **Développement de l'application :** Interface Streamlit interactive, validation de saisie, probabilités par classe, explicabilité. | Application web fonctionnelle de bout en bout. | *À venir* |
-| **S7** | **Finalisation & Rapport :** Analyse des limites et éthique, documentation, rapport PFA final, soutenance PPT. | Rapport PFA complet, présentation PPT. | *À venir* |
+| **S4** | **Entraînement des modèles :** Séparation train/test, régression logistique, Random Forest, Gradient Boosting, validation croisée 5-fold, GridSearchCV. | Modèles entraînés, notebook d'expérimentation. | **Validé ✅** |
+| **S5** | **Évaluation et sélection :** Accuracy, précision, rappel, F1-score macro, matrices de confusion, feature importance, sauvegarde modèle. | Tableau comparatif, modèles sauvegardés (.joblib). | **Validé ✅** |
+| **S6** | **Développement de l'application :** Interface Streamlit interactive, validation de saisie, probabilités par classe, explicabilité, tests unitaires. | Application web fonctionnelle de bout en bout, rapport de tests. | **Validé ✅** |
+| **S7** | **Finalisation & Rapport :** Analyse des limites et éthique, guide d'installation, rapport PFA final, présentation PowerPoint de soutenance. | Rapport PFA complet, présentation PPT. | **Validé ✅** |
 
 ---
 
@@ -54,27 +55,47 @@ pfa/
 │       ├── test_mat_early.csv          # Split de test stratifié (20%)
 │       └── ...
 │
+├── app.py                              # Application web Streamlit multi-pages (S6)
+│
 ├── notebooks/                          # Notebooks Jupyter interactifs
 │   ├── 01_data_preprocessing.ipynb     # Prétraitement complet exécuté et documenté (S2)
-│   └── 02_exploratory_data_analysis.ipynb # Notebook d'EDA avec graphiques embarqués (S3)
+│   ├── 02_exploratory_data_analysis.ipynb # Notebook d'EDA avec graphiques embarqués (S3)
+│   ├── 03_model_training_and_tuning.ipynb # Entraînement & GridSearchCV 5-fold (S4)
+│   └── 04_model_evaluation_and_selection.ipynb # Évaluation 5 métriques & sélection (S5)
+│
+├── models/                             # Modèles entraînés et métadonnées (.joblib / .json)
+│   ├── best_model_early.joblib         # Modèle retenu Scénario A (LogisticRegression)
+│   ├── best_model_full.joblib          # Modèle retenu Scénario B (GradientBoosting)
+│   └── model_metadata.json             # Métriques, variables et importances
 │
 ├── src/                                # Code source Python modulaire
 │   ├── __init__.py                     # Package initialization
 │   ├── data_loader.py                  # Module de chargement, détection séparateur, audit
 │   ├── preprocessing.py                # Pipeline de nettoyage, encodage, standardisation, split
-│   └── eda.py                          # Statistiques descriptives, déséquilibre et graphiques EDA
+│   ├── eda.py                          # Statistiques descriptives, déséquilibre et graphiques EDA
+│   ├── modeling.py                     # Entraînement & GridSearchCV (LogReg, RF, GB)
+│   ├── evaluation.py                   # 5 métriques, matrices de confusion, importance variables
+│   └── inference.py                    # Validation stricte des saisies & moteur d'inférence
+│
+├── tests/                              # Tests unitaires et d'intégration
+│   └── test_app_and_pipeline.py        # 9 tests automatisés (validation, inférence, latence)
 │
 ├── docs/                               # Documents de spécification et conception
 │   ├── cahier_des_charges_semaine1.md  # Cahier des charges et spécifications détaillées (S1)
 │   ├── uml_et_architecture.md          # Diagrammes UML (Cas d'utilisation, Séquence, Pipeline)
 │   ├── diagrammes.html                 # Rendu HTML interactif des diagrammes
 │   ├── diagrammes.pdf                  # Export PDF des diagrammes UML & Architecture
-│   └── maquettes_interface.md          # Maquettes graphiques et wireframes de l'application
+│   ├── maquettes_interface.md          # Maquettes graphiques et wireframes de l'application
+│   └── guide_installation.md           # Guide d'installation et d'utilisation (S7)
 │
-├── reports/                            # Rapports techniques d'étape et figures
-│   ├── figures/                        # Planches graphiques haute résolution (EDA)
-│   ├── rapport_semaine2_preparation_donnees.md # Rapport de synthèse de la Semaine 2
-│   └── rapport_semaine3_eda.md         # Rapport de synthèse EDA de la Semaine 3
+├── reports/                            # Rapports techniques, figures et soutenance
+│   ├── figures/                        # 8 planches graphiques haute résolution (EDA & ML)
+│   ├── comparatif_modeles.csv          # Tableau comparatif complet des modèles
+│   ├── rapport_semaine2_preparation_donnees.md
+│   ├── rapport_semaine3_eda.md
+│   ├── rapport_tests_semaine6.md       # Rapport de tests automatisés (S6)
+│   ├── rapport_final_pfa.md            # Rapport technique final du PFA (S7)
+│   └── presentation_soutenance_pfa.pptx # Présentation PowerPoint de soutenance (S7)
 │
 └── scripts/                            # Scripts utilitaires
     ├── download_data.py                # Téléchargement automatisé des datasets UCI
