@@ -76,7 +76,7 @@ def apply_app_styles() -> None:
             --canvas: #f5f8fb;
         }
 
-        html, body, [class*="st-"], [class*="css"] {
+        body, .stApp {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
         .stApp, [data-testid="stAppViewContainer"] {
@@ -99,8 +99,7 @@ def apply_app_styles() -> None:
         [data-testid="stSidebar"] p,
         [data-testid="stSidebar"] h1,
         [data-testid="stSidebar"] h2,
-        [data-testid="stSidebar"] h3,
-        [data-testid="stSidebar"] span {
+        [data-testid="stSidebar"] h3 {
             color: #e8f0f7;
         }
         [data-testid="stSidebar"] h1 {
@@ -134,22 +133,38 @@ def apply_app_styles() -> None:
             letter-spacing: -0.025em;
         }
         [data-testid="stMetric"] {
+            min-width: 0;
             min-height: 112px;
-            padding: 1rem 1.15rem;
+            padding: 1rem;
             border: 1px solid var(--line);
             border-radius: 0.9rem;
             background: var(--surface);
             box-shadow: 0 5px 18px rgba(16, 36, 58, 0.045);
         }
+        [data-testid="stMetricLabel"] {
+            min-width: 0;
+        }
         [data-testid="stMetricLabel"] p {
+            overflow-wrap: anywhere;
+            white-space: normal;
             color: var(--muted);
             font-weight: 600;
         }
         [data-testid="stMetricValue"] {
+            min-width: 0;
             color: var(--navy);
+            font-size: clamp(1.45rem, 2vw, 2.1rem);
             font-weight: 750;
         }
+        [data-testid="stMetricValue"] > div {
+            overflow-wrap: anywhere;
+            font-size: clamp(1.45rem, 2vw, 2.1rem);
+            line-height: 1.15;
+            white-space: normal;
+        }
         [data-testid="stMetricDelta"] {
+            overflow-wrap: anywhere;
+            white-space: normal;
             color: var(--turquoise-dark);
         }
         [data-testid="stForm"] {
@@ -160,12 +175,51 @@ def apply_app_styles() -> None:
             box-shadow: 0 8px 26px rgba(16, 36, 58, 0.045);
         }
         [data-testid="stTabs"] button[role="tab"] {
+            min-height: 3rem;
+            color: #526579;
             font-weight: 650;
+        }
+        [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+            color: var(--turquoise-dark);
+            border-bottom-color: var(--turquoise);
+        }
+        [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+            background-color: var(--turquoise);
         }
         [data-testid="stTextInput"] input,
         [data-testid="stNumberInput"] input,
         [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+            min-height: 2.8rem;
             border-radius: 0.55rem;
+        }
+        [data-testid="stWidgetLabel"] p {
+            color: #334155;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        [data-testid="stSlider"] [role="slider"] {
+            background: var(--turquoise);
+            border-color: var(--turquoise);
+        }
+        [data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] {
+            gap: 0.75rem;
+        }
+        [data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] label {
+            min-height: 3.1rem;
+            align-items: flex-start;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--line);
+            border-radius: 0.75rem;
+            background: var(--surface);
+            line-height: 1.45;
+        }
+        [data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] label:has([aria-checked="true"]) {
+            border-color: var(--turquoise);
+            background: #effaf9;
+        }
+        [data-testid="stMain"] [data-testid="stRadio"] [role="radio"][aria-checked="true"] {
+            color: var(--turquoise-dark);
         }
         [data-testid="stDataFrame"], [data-testid="stTable"] {
             border: 1px solid var(--line);
@@ -174,15 +228,24 @@ def apply_app_styles() -> None:
             background: var(--surface);
         }
         div.stButton > button[kind="primary"],
-        div[data-testid="stFormSubmitButton"] > button[kind="primary"] {
+        div[data-testid="stFormSubmitButton"] > button {
+            min-height: 3.1rem;
             border: 0;
             border-radius: 0.65rem;
             background: var(--turquoise);
             font-weight: 700;
         }
         div.stButton > button[kind="primary"]:hover,
-        div[data-testid="stFormSubmitButton"] > button[kind="primary"]:hover {
+        div[data-testid="stFormSubmitButton"] > button:hover {
             background: var(--turquoise-dark);
+        }
+        .form-column-title {
+            margin: 0.35rem 0 0.8rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--navy);
+            font-size: 0.9rem;
+            font-weight: 750;
         }
         .page-heading {
             margin: 0 0 1.6rem;
@@ -273,6 +336,14 @@ def apply_app_styles() -> None:
             [data-testid="stMain"] .block-container {
                 padding: 1.2rem 1rem 2rem;
             }
+            [data-testid="stMetric"] {
+                min-height: 0;
+                padding: 0.85rem;
+            }
+            [data-testid="stMetricValue"],
+            [data-testid="stMetricValue"] > div {
+                font-size: 1.5rem;
+            }
             [data-testid="stForm"] {
                 padding: 0.8rem;
             }
@@ -281,6 +352,9 @@ def apply_app_styles() -> None:
             }
             [data-testid="stSidebar"] {
                 border-right: 0;
+            }
+            [data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] {
+                flex-direction: column;
             }
         }
         </style>
@@ -404,14 +478,17 @@ def page_prediction() -> None:
         with tab1:
             c1, c2, c3 = st.columns(3)
             with c1:
+                st.markdown('<p class="form-column-title">Parcours scolaire</p>', unsafe_allow_html=True)
                 school = st.selectbox("Établissement", ["GP", "MS"], format_func=lambda x: "Gabriel Pereira (GP)" if x == "GP" else "Mousinho da Silveira (MS)")
                 studytime = st.selectbox("Temps d'étude hebdomadaire", [1, 2, 3, 4], index=1, format_func=lambda x: {1: "1 (< 2h)", 2: "2 (2 à 5h)", 3: "3 (5 à 10h)", 4: "4 (> 10h)"}[x])
                 failures = st.number_input("Échecs scolaires antérieurs (0 à 4)", min_value=-1, max_value=10, value=0, step=1, help="Plage valide : 0 à 4")
             with c2:
+                st.markdown('<p class="form-column-title">Assiduité et soutien</p>', unsafe_allow_html=True)
                 absences = st.number_input("Nombre d'absences (0 à 93)", min_value=-5, max_value=150, value=4, step=1, help="Plage valide : 0 à 93")
                 schoolsup = st.selectbox("Soutien scolaire de l'école", ["no", "yes"], format_func=lambda x: "Oui" if x == "yes" else "Non")
                 paid = st.selectbox("Cours particuliers payants", ["no", "yes"], format_func=lambda x: "Oui" if x == "yes" else "Non")
             with c3:
+                st.markdown('<p class="form-column-title">Projet et mobilité</p>', unsafe_allow_html=True)
                 higher = st.selectbox("Souhaite faire des études supérieures", ["yes", "no"], format_func=lambda x: "Oui" if x == "yes" else "Non")
                 activities = st.selectbox("Activités extra-scolaires", ["yes", "no"], format_func=lambda x: "Oui" if x == "yes" else "Non")
                 traveltime = st.selectbox("Temps de trajet domicile-école", [1, 2, 3, 4], index=0, format_func=lambda x: {1: "1 (< 15 min)", 2: "2 (15-30 min)", 3: "3 (30-60 min)", 4: "4 (> 1h)"}[x])
@@ -425,16 +502,19 @@ def page_prediction() -> None:
         with tab2:
             c1, c2, c3 = st.columns(3)
             with c1:
+                st.markdown('<p class="form-column-title">Profil étudiant</p>', unsafe_allow_html=True)
                 sex = st.selectbox("Sexe", ["F", "M"], format_func=lambda x: "Féminin (F)" if x == "F" else "Masculin (M)")
                 age = st.number_input("Âge (15 à 22 ans)", min_value=10, max_value=35, value=17, step=1, help="Plage valide : 15 à 22")
                 address = st.selectbox("Milieu d'habitation", ["U", "R"], format_func=lambda x: "Urbain (U)" if x == "U" else "Rural (R)")
                 famsize = st.selectbox("Taille de la famille", ["GT3", "LE3"], format_func=lambda x: "> 3 personnes (GT3)" if x == "GT3" else "≤ 3 personnes (LE3)")
             with c2:
+                st.markdown('<p class="form-column-title">Parents et éducation</p>', unsafe_allow_html=True)
                 Pstatus = st.selectbox("Statut des parents", ["T", "A"], format_func=lambda x: "Vivent ensemble (T)" if x == "T" else "Séparés (A)")
                 Medu = st.selectbox("Niveau d'études de la mère", [0, 1, 2, 3, 4], index=3, format_func=lambda x: {0: "0 (Aucun)", 1: "1 (Primaire)", 2: "2 (Collège)", 3: "3 (Lycée)", 4: "4 (Supérieur)"}[x])
                 Fedu = st.selectbox("Niveau d'études du père", [0, 1, 2, 3, 4], index=2, format_func=lambda x: {0: "0 (Aucun)", 1: "1 (Primaire)", 2: "2 (Collège)", 3: "3 (Lycée)", 4: "4 (Supérieur)"}[x])
                 guardian = st.selectbox("Tuteur légal", ["mother", "father", "other"], format_func=lambda x: {"mother": "Mère", "father": "Père", "other": "Autre"}[x])
             with c3:
+                st.markdown('<p class="form-column-title">Environnement familial</p>', unsafe_allow_html=True)
                 Mjob = st.selectbox("Profession de la mère", ["services", "teacher", "health", "at_home", "other"])
                 Fjob = st.selectbox("Profession du père", ["other", "services", "teacher", "health", "at_home"])
                 reason = st.selectbox("Raison du choix de l'école", ["course", "home", "reputation", "other"])
@@ -443,14 +523,17 @@ def page_prediction() -> None:
         with tab3:
             c1, c2, c3 = st.columns(3)
             with c1:
+                st.markdown('<p class="form-column-title">Accès et relations</p>', unsafe_allow_html=True)
                 nursery = st.selectbox("A fréquenté la maternelle", ["yes", "no"], format_func=lambda x: "Oui" if x == "yes" else "Non")
                 internet = st.selectbox("Accès Internet à domicile", ["yes", "no"], format_func=lambda x: "Oui" if x == "yes" else "Non")
                 romantic = st.selectbox("En couple (relation amoureuse)", ["no", "yes"], format_func=lambda x: "Oui" if x == "yes" else "Non")
             with c2:
+                st.markdown('<p class="form-column-title">Vie quotidienne</p>', unsafe_allow_html=True)
                 famrel = st.slider("Qualité des relations familiales (1 à 5)", 1, 5, 4)
                 freetime = st.slider("Temps libre après l'école (1 à 5)", 1, 5, 3)
                 goout = st.slider("Sorties avec des amis (1 à 5)", 1, 5, 3)
             with c3:
+                st.markdown('<p class="form-column-title">Santé et habitudes</p>', unsafe_allow_html=True)
                 Dalc = st.slider("Consommation alcool semaine (1 à 5)", 1, 5, 1)
                 Walc = st.slider("Consommation alcool week-end (1 à 5)", 1, 5, 2)
                 health = st.slider("État de santé général (1 à 5)", 1, 5, 4)
