@@ -41,8 +41,10 @@ st.set_page_config(
     page_title="EduPredict AI 2027 — PFA EMSI",
     page_icon="◆",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
+
+PLOTLY_CONFIG = {"displayModeBar": False, "responsive": True}
 
 STUDENT_PRESETS = {
     "risk": {
@@ -414,17 +416,17 @@ def page_eda() -> None:
     with tab_viz:
         v1, v2 = st.columns([1.3, 1])
         with v1:
-            st.plotly_chart(plot_g3_distribution(df), use_container_width=True)
+            st.plotly_chart(plot_g3_distribution(df), use_container_width=True, config=PLOTLY_CONFIG)
         with v2:
-            st.plotly_chart(plot_class_balance(df), use_container_width=True)
+            st.plotly_chart(plot_class_balance(df), use_container_width=True, config=PLOTLY_CONFIG)
 
     with tab_corr:
-        st.plotly_chart(plot_correlation_heatmap(df), use_container_width=True)
+        st.plotly_chart(plot_correlation_heatmap(df), use_container_width=True, config=PLOTLY_CONFIG)
         d1, d2 = st.columns(2)
         with d1:
-            st.plotly_chart(plot_key_driver_box(df, "failures", "Impact des échecs passés sur G3"), use_container_width=True)
+            st.plotly_chart(plot_key_driver_box(df, "failures", "Impact des échecs passés sur G3"), use_container_width=True, config=PLOTLY_CONFIG)
         with d2:
-            st.plotly_chart(plot_key_driver_box(df, "studytime", "Impact du temps d'étude hebdomadaire sur G3"), use_container_width=True)
+            st.plotly_chart(plot_key_driver_box(df, "studytime", "Impact du temps d'étude hebdomadaire sur G3"), use_container_width=True, config=PLOTLY_CONFIG)
 
     with tab_stats:
         st.dataframe(df.describe().T[["count", "mean", "std", "min", "50%", "max"]].round(2), use_container_width=True)
@@ -470,7 +472,7 @@ def page_benchmark() -> None:
 
     with tab_bench:
         if not df_comp.empty:
-            st.plotly_chart(plot_model_comparison(df_comp), use_container_width=True)
+            st.plotly_chart(plot_model_comparison(df_comp), use_container_width=True, config=PLOTLY_CONFIG)
             st.dataframe(df_comp.drop(columns=["scenario_key"]), use_container_width=True, hide_index=True)
 
     with tab_cm:
@@ -483,6 +485,7 @@ def page_benchmark() -> None:
                     f"Scénario A — {sel_early['selected_model']}",
                 ),
                 use_container_width=True,
+                config=PLOTLY_CONFIG,
             )
         with c_b:
             st.plotly_chart(
@@ -492,6 +495,7 @@ def page_benchmark() -> None:
                     f"Scénario B — {sel_full['selected_model']}",
                 ),
                 use_container_width=True,
+                config=PLOTLY_CONFIG,
             )
 
     with tab_imp:
@@ -500,11 +504,13 @@ def page_benchmark() -> None:
             st.plotly_chart(
                 plot_feature_importance(sel_early["top_features"], f"Top Variables — Scénario A ({sel_early['selected_model']})"),
                 use_container_width=True,
+                config=PLOTLY_CONFIG,
             )
         with i_b:
             st.plotly_chart(
                 plot_feature_importance(sel_full["top_features"], f"Top Variables — Scénario B ({sel_full['selected_model']})"),
                 use_container_width=True,
+                config=PLOTLY_CONFIG,
             )
 
     with tab_limits:
