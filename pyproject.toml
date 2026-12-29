@@ -1,0 +1,31 @@
+[project]
+name = "edupredict-ai"
+version = "1.0.0"
+description = "Système de prédiction des performances académiques (PFA EMSI) — socle DevOps"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "src/styles.py",
+    "src/ui_components.py",
+    "src/eda.py",
+    "src/modeling.py",
+    "src/evaluation.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+crash.log
+*.tfvars.secret
+*.tfplan
+
+# Important : garder .terraform.lock.hcl versionné dans Git !

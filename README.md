@@ -168,3 +168,44 @@ jupyter notebook notebooks/01_data_preprocessing.ipynb
   - Création de deux pipelines étanches : **Scénario A (Early Detection sans G1/G2)** et **Scénario B (Full Features avec G1/G2)**.
 * **Encodage & Normalisation :** Encodage binaire (0/1), One-Hot Encoding (`drop_first=True`) et standardisation continue (`StandardScaler`).
 * **Notebook Jupyter exécuté :** `notebooks/01_data_preprocessing.ipynb` généré avec l'ensemble des outputs et statistiques intégrés.
+
+---
+
+## 🛠️ Socle DevOps complet (9 TP réunis dans ce projet)
+
+En plus du PFA d'origine, ce dépôt intègre toute la chaîne DevOps :
+
+| TP | Emplacement dans le projet |
+| --- | --- |
+| **Git & Azure Repos (branches, PR)** | `.gitignore`, `docs/workflow_git_et_pr.md` |
+| **Trello & Confluence** | `docs/trello_confluence/kit_trello.md`, `kit_confluence.md` |
+| **Dockerfile optimisé & Docker Hub** | `Dockerfile` (multi-stage, non-root, cache, healthcheck), `.dockerignore` |
+| **Docker Compose** | `compose.yaml`, `proxy/default.conf`, `db/init.sql`, `.env.example` |
+| **CI/CD GitHub Actions** | `.github/workflows/ci.yml` (matrice OS×Python, couverture, recette, Docker Hub, release) |
+| **CI/CD Azure Pipelines** | `azure-pipelines.yml` (équivalent multi-stages) |
+| **Terraform (IaC)** | `infra/` (`versions.tf`, `variables.tf`, `main.tf`, `outputs.tf`, module `data_services`, workspaces) |
+| **Guide de présentation PDF** | `GUIDE_PRESENTATION_DEVOPS.pdf` |
+
+### Démarrer toute la stack en 3 commandes (Docker Compose)
+```bash
+cp .env.example .env
+# Modifier POSTGRES_PASSWORD et DOCKERHUB_USER si besoin dans .env
+docker compose up -d --build
+```
+- Application (via Nginx) : `http://localhost:8000` (le port `8501` interne n'est pas exposé).
+- Adminer (profil optionnel) : `docker compose --profile outils up -d` → `http://localhost:8080`.
+- Mise à l'échelle : `docker compose up -d --scale app=2 && docker compose restart proxy`.
+
+### Lancer les tests et la couverture en local
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+pytest --cov=src --cov-report=term-missing
+ruff check src/history_store.py tests/test_history_store.py
+```
+
+### Déployer avec Terraform (workspaces `dev`, `recette`, `prod`)
+```bash
+cd infra
+export TF_VAR_db_password='Un-Mot-De-Passe-Solide'
+terraform init && terraform plan && terraform apply
+```

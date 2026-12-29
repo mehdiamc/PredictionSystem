@@ -1,0 +1,38 @@
+# Dépôt Git et environnements locaux
+.git
+.gitignore
+.venv
+venv
+.pytest_cache
+.ruff_cache
+.coverage
+coverage.xml
+htmlcov
+__pycache__
+*.py[cod]
+
+# Secrets (ne doivent jamais entrer dans une image Docker)
+.env
+.env.*
+*.secret
+
+# Fichiers non nécessaires au runtime Streamlit
+docs
+notebooks
+scripts
+tests
+infra
+proxy
+db
+.github
+reports/*.pptx
+reports/*.md
+reports/junit*.xml
+FICHE_SIGNALÉTIQUE.pdf
+README.md
+Dockerfile*
+.dockerignore
+compose.yaml
+azure-pipelines.yml
+pyproject.toml
+requirements-dev.txt

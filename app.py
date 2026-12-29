@@ -10,6 +10,14 @@ import re
 import pandas as pd
 import streamlit as st
 
+from src.history_store import (
+    get_recent_predictions,
+    get_visit_counter,
+    increment_visit_counter,
+    is_db_configured,
+    is_redis_configured,
+    record_prediction,
+)
 from src.inference import (
     predict_student_performance,
     load_model_and_metadata,
@@ -374,6 +382,10 @@ def page_prediction() -> None:
         render_section_title("target", "Télémétrie du Diagnostic")
         render_prediction_telemetry(result, scenario_choice)
 
+        # Sauvegarde optionnelle dans PostgreSQL (si lancé via Docker Compose / Terraform)
+        if record_prediction(result):
+            st.toast("Prédiction enregistrée dans l'historique PostgreSQL.", icon="💾")
+
         render_section_title("brain", "Facteurs Clés du Profil")
         d_cols = st.columns(min(3, max(1, len(result["profile_drivers"]))))
         for idx, driver in enumerate(result["profile_drivers"]):
@@ -385,6 +397,12 @@ def page_prediction() -> None:
                 )
 
         render_ethical_notice()
+
+    if is_db_configured():
+        recent = get_recent_predictions(limit=5)
+        if recent:
+            render_section_title("layers", "Historique récent (PostgreSQL)")
+            st.dataframe(pd.DataFrame(recent), use_container_width=True, hide_index=True)
 
 
 def page_eda() -> None:
@@ -573,15 +591,32 @@ def main() -> None:
         ],
     )
 
+    if "visit_counted" not in st.session_state:
+        st.session_state["visit_count"] = increment_visit_counter()
+        st.session_state["visit_counted"] = True
+    else:
+        st.session_state["visit_count"] = get_visit_counter()
+
+    infra_badges = []
+    if is_db_configured():
+        infra_badges.append("PostgreSQL connecté")
+    if is_redis_configured() and st.session_state.get("visit_count") is not None:
+        infra_badges.append(f"Redis : {st.session_state['visit_count']} visite(s)")
+    infra_html = (
+        f"<br/><strong>Services :</strong> {' · '.join(infra_badges)}"
+        if infra_badges
+        else ""
+    )
+
     st.sidebar.markdown(
-        """
+        f"""
         <div style="margin-top:1.5rem; padding:0.9rem; border-radius:0.75rem; background:rgba(15,23,42,0.7); border:1px solid rgba(148,163,184,0.14);">
             <div style="font-family:'Fira Code',monospace; font-size:0.7rem; color:#00F5D4; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.4rem;">
                 Système Actif
             </div>
             <div style="font-size:0.8rem; color:#CBD5E1; line-height:1.5;">
                 <strong>Étudiant :</strong> Amchich El mehdi<br/>
-                <strong>Encadrante :</strong> Mme FARIS SOPHIA
+                <strong>Encadrante :</strong> Mme FARIS SOPHIA{infra_html}
             </div>
         </div>
         """,
