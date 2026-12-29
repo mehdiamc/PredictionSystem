@@ -1,0 +1,118 @@
+# Équivalent Azure Pipelines du workflow GitHub Actions (.github/workflows/ci.yml)
+# Adapté du TP "Automatiser le pipeline CI/CD" (RoomBook Java/Maven -> EduPredict Python/pytest)
+
+trigger:
+  - main
+
+pr:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  PIP_CACHE_DIR: $(Pipeline.Workspace)/.cache/pip
+  DOCKERHUB_REPO: mehdiamchiche/edupredict-ai
+
+stages:
+  - stage: Build
+    displayName: Build, tests et couverture
+    jobs:
+      - job: PythonCI
+        displayName: Tests Python & couverture
+        steps:
+          - task: UsePythonVersion@0
+            displayName: Utiliser Python 3.11
+            inputs:
+              versionSpec: "3.11"
+
+          - task: Cache@2
+            displayName: Cache des dépendances pip
+            inputs:
+              key: 'pip | "$(Agent.OS)" | requirements.txt | requirements-dev.txt'
+              restoreKeys: |
+                pip | "$(Agent.OS)"
+              path: $(PIP_CACHE_DIR)
+
+          - script: |
+              python -m pip install --upgrade pip
+              pip install --cache-dir $(PIP_CACHE_DIR) -r requirements.txt -r requirements-dev.txt
+            displayName: Installer les dépendances
+
+          - script: ruff check src/history_store.py tests/test_history_store.py
+            displayName: Vérification qualité (ruff)
+
+          - script: pytest --junitxml=reports/junit.xml --cov=src --cov-report=xml:coverage.xml
+            displayName: Exécuter les tests et mesurer la couverture
+
+          - task: PublishTestResults@2
+            displayName: Publier les résultats de tests (JUnit)
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: reports/junit.xml
+
+          - task: PublishCodeCoverageResults@2
+            displayName: Publier la couverture de code
+            inputs:
+              summaryFileLocation: coverage.xml
+
+          - task: CopyFiles@2
+            displayName: Préparer le bundle applicatif
+            inputs:
+              Contents: |
+                app.py
+                requirements.txt
+                Dockerfile
+                .dockerignore
+                compose.yaml
+                src/**
+                models/**
+                data/processed/**
+                reports/comparatif_modeles.csv
+                reports/figures/**
+                .streamlit/**
+                proxy/**
+                db/**
+              TargetFolder: $(Build.ArtifactStagingDirectory)
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publier l'artefact app
+            inputs:
+              targetPath: $(Build.ArtifactStagingDirectory)
+              artifact: app
+
+  - stage: DeployRecette
+    displayName: Déploiement en recette
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: Recette
+        environment: recette
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: |
+                    echo "Déploiement en recette pour le build $(Build.BuildId)"
+                    ls -la $(Pipeline.Workspace)/app
+                  displayName: Smoke check recette
+
+  - stage: Image
+    displayName: Build et push Docker Hub
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: Docker
+        displayName: Publier l'image Docker
+        steps:
+          - task: Docker@2
+            displayName: Build & Push vers Docker Hub
+            inputs:
+              command: buildAndPush
+              containerRegistry: dockerhub-connexion
+              repository: $(DOCKERHUB_REPO)
+              Dockerfile: Dockerfile
+              tags: |
+                $(Build.BuildId)
+                latest

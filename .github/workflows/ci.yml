@@ -1,0 +1,221 @@
+name: CI/CD EduPredict AI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # -------------------------------------------------------------------
+  # 1. Build & tests en matrice (Linux/Windows × Python 3.11/3.12)
+  # -------------------------------------------------------------------
+  build:
+    name: Build (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python ${{ matrix.python }} (avec cache pip)
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Vérification qualité (ruff)
+        run: ruff check src/history_store.py tests/test_history_store.py
+
+      - name: Lancer les tests automatisés
+        run: pytest --junitxml=reports/junit.xml
+
+      - name: Résumé des tests dans GitHub Actions
+        if: always()
+        shell: bash
+        run: |
+          echo "### Résultats des tests (${{ matrix.os }} · Python ${{ matrix.python }})" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f reports/junit.xml ]; then
+            python -c "import xml.etree.ElementTree as ET; r=ET.parse('reports/junit.xml').getroot(); s=r if r.tag=='testsuite' else r.find('testsuite'); print(f\"- Tests exécutés : {s.attrib.get('tests')} | Échecs : {s.attrib.get('failures')} | Erreurs : {s.attrib.get('errors')} | Temps : {s.attrib.get('time')}s\")" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Aucun rapport JUnit généré." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Conserver les rapports de tests (même en cas d'échec)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-${{ matrix.os }}-py${{ matrix.python }}
+          path: reports/junit.xml
+          if-no-files-found: ignore
+
+  # -------------------------------------------------------------------
+  # 2. Empaquetage & couverture de code (après réussite de la matrice)
+  # -------------------------------------------------------------------
+  package:
+    name: Package & couverture
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.11 (avec cache pip)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Tests et rapport de couverture (XML + HTML)
+        run: pytest --cov=src --cov-report=xml:coverage.xml --cov-report=html:htmlcov
+
+      - name: Afficher le taux de couverture dans le résumé
+        run: |
+          COUV=$(python -c "import xml.etree.ElementTree as ET; rate=float(ET.parse('coverage.xml').getroot().attrib['line-rate']); print(f'{rate*100:.1f}')")
+          echo "### Couverture des lignes : ${COUV} %" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Préparer l'artefact applicatif
+        run: |
+          mkdir -p dist/app/data dist/app/reports
+          cp app.py requirements.txt Dockerfile .dockerignore compose.yaml dist/app/
+          cp -r src models .streamlit proxy db dist/app/
+          cp -r data/processed dist/app/data/processed
+          cp reports/comparatif_modeles.csv dist/app/reports/
+          cp -r reports/figures dist/app/reports/figures
+
+      - name: Publier l'artefact applicatif
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-bundle
+          path: dist/app/
+
+      - name: Publier le rapport de couverture
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture
+          path: |
+            coverage.xml
+            htmlcov/
+
+  # -------------------------------------------------------------------
+  # 3. Déploiement en recette (branche main + approbation humaine)
+  # -------------------------------------------------------------------
+  deploy-recette:
+    name: Déploiement en recette
+    needs: package
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: recette
+
+    steps:
+      - name: Récupérer l'artefact applicatif
+        uses: actions/download-artifact@v4
+        with:
+          name: app-bundle
+          path: ./recette-app
+
+      - name: Vérification de déploiement (smoke check)
+        run: |
+          echo "Déploiement en recette validé pour le commit ${{ github.sha }}"
+          ls -la ./recette-app
+
+  # -------------------------------------------------------------------
+  # 4. Construction et publication de l'image sur Docker Hub
+  # -------------------------------------------------------------------
+  docker:
+    name: Publication Docker Hub
+    needs: package
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Vérifier si les secrets Docker Hub sont configurés
+        id: check_docker
+        env:
+          DOCKER_USER: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKER_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          if [ -n "$DOCKER_USER" ] && [ -n "$DOCKER_TOKEN" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Docker Hub non configuré" >> "$GITHUB_STEP_SUMMARY"
+            echo "Ajoutez la variable \`DOCKERHUB_USERNAME\` et le secret \`DOCKERHUB_TOKEN\` dans *Settings → Secrets and variables → Actions* pour activer la publication." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Connexion à Docker Hub
+        if: steps.check_docker.outputs.configured == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Configurer Docker Buildx
+        if: steps.check_docker.outputs.configured == 'true'
+        uses: docker/setup-buildx-action@v3
+
+      - name: Construire et publier l'image
+        if: steps.check_docker.outputs.configured == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            APP_VERSION=${{ github.sha }}
+          tags: |
+            ${{ vars.DOCKERHUB_USERNAME }}/edupredict-ai:${{ github.sha }}
+            ${{ vars.DOCKERHUB_USERNAME }}/edupredict-ai:latest
+
+  # -------------------------------------------------------------------
+  # 5. Publication d'une release GitHub lors d'un tag v*
+  # -------------------------------------------------------------------
+  release:
+    name: Release GitHub
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Récupérer l'artefact applicatif
+        uses: actions/download-artifact@v4
+        with:
+          name: app-bundle
+          path: ./release-app
+
+      - name: Créer l'archive de release
+        run: tar -czf edupredict-ai-${{ github.ref_name }}.tar.gz -C release-app .
+
+      - name: Publier la release GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: edupredict-ai-${{ github.ref_name }}.tar.gz
