@@ -32,3 +32,27 @@ Desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Secrets et variables d'environnement (ne jamais committer)
+.env
+.env.*
+!.env.example
+*.secret
+
+# Couverture et rapports de tests générés par la CI
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+reports/junit*.xml
+
+# Terraform (garder .terraform.lock.hcl versionné !)
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/terraform.tfstate.d/
+infra/*.tfvars.secret
+infra/crash.log
+infra/*.tfplan

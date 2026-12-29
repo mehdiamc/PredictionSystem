@@ -1,0 +1,5 @@
+# Outils de test, couverture et qualité (CI/CD uniquement)
+pytest>=8.0.0
+pytest-cov>=5.0.0
+ruff>=0.6.0
+pyyaml>=6.0.0
