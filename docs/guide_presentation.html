@@ -386,8 +386,9 @@
     <strong>Comment utiliser ce guide avant de passer devant le prof :</strong>
     tu n'as pas besoin d'apprendre le code par cœur. Pour chaque chapitre, retiens surtout
     trois choses : <em>à quoi ça sert en français simple</em>, <em>quel fichier ouvrir à l'écran</em>,
-    et l'encadré vert <em>« Comment le dire à l'oral »</em>. La page 9 donne un déroulé complet de
-    5 à 7 minutes, et la page 10 répond aux questions classiques du jury.
+    et l'encadré vert <em>« Comment le dire à l'oral »</em>. La page 8 explique directement l'écran
+    GitHub Actions avec notre vraie capture, la page 10 donne un déroulé complet de 5 à 7 minutes,
+    et la page 11 répond aux questions classiques du jury.
   </div>
 
   <div class="toc">
@@ -399,13 +400,14 @@
         <div class="toc-item"><span>3. Git &amp; Azure Repos</span><span>p. 3</span></div>
         <div class="toc-item"><span>4. Trello &amp; Confluence</span><span>p. 4</span></div>
         <div class="toc-item"><span>5. Docker &amp; Dockerfile optimisé</span><span>p. 5</span></div>
+        <div class="toc-item"><span>6. Docker Compose &amp; réseaux</span><span>p. 6</span></div>
       </div>
       <div>
-        <div class="toc-item"><span>6. Docker Compose &amp; réseaux</span><span>p. 6</span></div>
         <div class="toc-item"><span>7. CI/CD : GitHub Actions &amp; Azure</span><span>p. 7</span></div>
-        <div class="toc-item"><span>8. Terraform (Infrastructure as Code)</span><span>p. 8</span></div>
-        <div class="toc-item"><span>9. Déroulé oral (5–7 min)</span><span>p. 9</span></div>
-        <div class="toc-item"><span>10. Questions jury &amp; checklist</span><span>p. 10</span></div>
+        <div class="toc-item"><span>8. Lire l'écran GitHub Actions</span><span>p. 8</span></div>
+        <div class="toc-item"><span>9. Terraform (Infrastructure as Code)</span><span>p. 9</span></div>
+        <div class="toc-item"><span>10. Déroulé oral (5–7 min)</span><span>p. 10</span></div>
+        <div class="toc-item"><span>11. Questions jury &amp; checklist</span><span>p. 11</span></div>
       </div>
     </div>
   </div>
@@ -1063,10 +1065,82 @@ docker compose --profile outils up -d     # 5. activer Adminer sur http://localh
   pour Azure Pipelines. »
 </div>
 
-<!-- ==================== PAGE 8 : TERRAFORM ==================== -->
+<!-- ==================== PAGE 8 : LIRE L'ÉCRAN GITHUB ACTIONS ==================== -->
+<div class="page-break"></div>
+<div class="kicker">TP 8 · Preuve réelle sur GitHub</div>
+<h2>8. Lire l'écran GitHub Actions (exemple réel de notre PR)</h2>
+
+<p>
+  Quand tu ouvres une Pull Request sur GitHub, tu arrives sur cet écran. À première vue ça paraît
+  technique, mais c'est très simple à lire : voici <strong>notre vraie exécution</strong> sur
+  <code>mehdiamc/PredictionSystem</code> (Pull Request #1).
+</p>
+
+<div class="diagram-wrap" style="padding:5px; margin:5px 0 8px 0;">
+  <img src="assets/github_actions_pr.png" alt="Capture réelle GitHub Actions sur PredictionSystem"
+       style="width:100%; height:auto; display:block; border:1px solid #94a3b8; border-radius:2px;">
+  <div class="diagram-caption">
+    Exécution réelle déclenchée automatiquement à l'ouverture de la Pull Request #1 (3 tests déjà verts, 1 encore en cours sur Windows).
+  </div>
+</div>
+
+<h3>Ce que veut dire chaque zone de cet écran</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:27%;">Zone à l'écran</th>
+      <th style="width:73%;">Explication en français simple</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Colonne de gauche</strong><br><code>Build (ubuntu / windows)</code></td>
+      <td>Ce sont les <strong>4 ordinateurs virtuels gratuits de GitHub</strong> qui testent ton projet en même temps : 2 sous Linux (Python 3.11 &amp; 3.12) et 2 sous Windows (Python 3.11 &amp; 3.12).</td>
+    </tr>
+    <tr>
+      <td><strong>Code couleur des icônes</strong></td>
+      <td>
+        <strong>Vert (✓)</strong> = tout a réussi &nbsp;·&nbsp;
+        <strong>Orange (●)</strong> = en cours, il faut juste attendre ~1 min &nbsp;·&nbsp;
+        <strong>Gris (○)</strong> = en attente ou ignoré exprès &nbsp;·&nbsp;
+        <strong>Rouge (✗)</strong> = un test ou une étape a échoué (cliquer dessus pour lire pourquoi).
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Graphe <code>ci.yml</code></strong><br>(au milieu)</td>
+      <td>Montre l'ordre des étapes. <code>Package &amp; couverture</code> attend que les 4 builds soient verts. Ensuite, <code>Déploiement en recette</code>, <code>Publication Docker Hub</code> et <code>Release GitHub</code> restent <strong>gris sur une PR</strong> : c'est normal, on les a limités à la branche <code>main</code> (et aux tags <code>v*</code>).</td>
+    </tr>
+    <tr>
+      <td><strong><code>Artifacts : 3</code></strong><br>(en haut)</td>
+      <td>Les fichiers produits par les jobs déjà finis (ici les 3 rapports XML des tests). On peut cliquer dessus pour les télécharger, et grâce à <code>if: always()</code> ils sont gardés même si un test échoue.</td>
+    </tr>
+    <tr>
+      <td><strong><code>Summary</code></strong> (tout en bas)</td>
+      <td>Le résumé clair écrit par notre pipeline : <code>Tests exécutés : 13 | Échecs : 0 | Erreurs : 0 | Temps : 1.280s</code>. Tu peux le montrer directement au prof comme preuve que les tests tournent.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Concrètement, tu fais quoi quand tu vois cet écran ?</h3>
+<ol>
+  <li><strong>Si c'est orange</strong> (comme <code>windows-latest, Python 3.12</code> sur la capture) : ne clique pas sur <em>Cancel workflow</em>, attends simplement 1 à 2 minutes.</li>
+  <li><strong>Quand les 4 builds + <code>Package &amp; couverture</code> sont verts</strong> : va dans <em>Pull requests → #1</em> puis clique sur <strong>Merge pull request</strong> (après avoir activé la protection de <code>main</code> dans <em>Settings</em>, voir checklist p. 11).</li>
+  <li><strong>Après le merge dans <code>main</code></strong> : un nouveau run démarre, et cette fois <code>Déploiement en recette</code> se met <strong>en pause en jaune</strong> (en attente que tu cliques sur <em>Review deployments → Approve</em>).</li>
+  <li><strong>Pour prouver le blocage devant le prof</strong> : si tu ouvres une PR avec un test cassé volontairement, le build devient rouge et le bouton <em>Merge pull request</em> est désactivé tant que ce n'est pas corrigé.</li>
+</ol>
+
+<div class="oral-box">
+  <strong>Comment le dire à l'oral (2 phrases) :</strong><br>
+  « Ici, dès qu'on ouvre une Pull Request, GitHub teste automatiquement le code sur 4 environnements
+  (Linux et Windows, Python 3.11 et 3.12) et affiche directement le résultat en bas : 13 tests
+  exécutés, 0 échec. Les trois dernières cases restent grises sur la PR parce qu'elles ne s'activent
+  qu'après la fusion sur <code>main</code> ou sur un tag de version. »
+</div>
+
+<!-- ==================== PAGE 9 : TERRAFORM ==================== -->
 <div class="page-break"></div>
 <div class="kicker">TP 9 · Infrastructure as Code (IaC)</div>
-<h2>8. Terraform (décrire l'infrastructure en code)</h2>
+<h2>9. Terraform (décrire l'infrastructure en code)</h2>
 
 <h3>C'est quoi en mots simples ?</h3>
 <p>
@@ -1174,10 +1248,10 @@ terraform workspace new recette &amp;&amp; terraform apply   # clone un environn
   <code>.tfstate</code> reste exclu de Git parce qu'il peut contenir des valeurs sensibles. »
 </div>
 
-<!-- ==================== PAGE 9 : DÉROULÉ ORAL ==================== -->
+<!-- ==================== PAGE 10 : DÉROULÉ ORAL ==================== -->
 <div class="page-break"></div>
 <div class="kicker">Préparation à la soutenance</div>
-<h2>9. Déroulé de présentation oral (5 à 7 minutes)</h2>
+<h2>10. Déroulé de présentation oral (5 à 7 minutes)</h2>
 
 <p>
   Garde tes onglets ouverts dans l'ordre ci-dessous : VS Code (avec le projet), le navigateur sur
@@ -1251,10 +1325,10 @@ terraform workspace new recette &amp;&amp; terraform apply   # clone un environn
   <li><strong>Vrai bug repéré grâce aux tests</strong> : les modèles <code>.joblib</code> avaient été enregistrés avec <code>scikit-learn 1.9.1</code>. Les tests ont détecté une incompatibilité avec la version <code>1.10.0</code> installée automatiquement ; on a donc figé <code>scikit-learn==1.9.1</code> dans <code>requirements.txt</code>.</li>
 </ul>
 
-<!-- ==================== PAGE 10 : FAQ & CHECKLIST ==================== -->
+<!-- ==================== PAGE 11 : FAQ & CHECKLIST ==================== -->
 <div class="page-break"></div>
 <div class="kicker">Dernière ligne droite</div>
-<h2>10. Questions probables du jury (réponses courtes)</h2>
+<h2>11. Questions probables du jury (réponses courtes)</h2>
 
 <div class="qa-item">
   <div class="qa-q">1. Quelle est la différence entre une image Docker et un conteneur ?</div>
