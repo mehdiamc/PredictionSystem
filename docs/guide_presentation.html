@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Guide de présentation DevOps — EduPredict AI</title>
+<style>
+  @page {
+    size: A4;
+    margin: 11mm 12mm 13mm 12mm;
+    @bottom-left {
+      content: "EduPredict AI · Synthèse DevOps (EMSI)";
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " / " counter(pages);
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+  }
+
+  @page :first {
+    margin: 14mm 14mm 14mm 14mm;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+    font-size: 8.4pt;
+    line-height: 1.38;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    color: #153e5c;
+    margin-top: 0;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 12.2pt;
+    border-bottom: 1.8px solid #1d5b79;
+    padding-bottom: 3px;
+    margin-bottom: 7px;
+    margin-top: 2px;
+  }
+
+  h3 {
+    font-size: 9.2pt;
+    color: #1d5b79;
+    margin: 8px 0 4px 0;
+  }
+
+  p {
+    margin: 0 0 5px 0;
+  }
+
+  ul, ol {
+    margin: 3px 0 6px 0;
+    padding-left: 16px;
+  }
+
+  li {
+    margin-bottom: 2px;
+  }
+
+  code {
+    font-family: "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: 7.4pt;
+    background: #f1f5f9;
+    color: #0f3a52;
+    padding: 0.5px 3px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: 7.1pt;
+    line-height: 1.32;
+    background: #f8fafc;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #1d5b79;
+    border-radius: 2px;
+    padding: 5px 8px;
+    margin: 4px 0 6px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 7px 0;
+    font-size: 7.6pt;
+    line-height: 1.32;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #1d5b79;
+    color: #ffffff;
+    text-align: left;
+    padding: 4px 6px;
+    font-weight: 700;
+    border: 1px solid #1d5b79;
+  }
+
+  td {
+    padding: 3.5px 6px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+
+  /* Page de garde */
+  .cover {
+    padding-top: 18px;
+  }
+
+  .cover-school {
+    font-size: 8.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #475569;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 7px;
+    margin-bottom: 38px;
+  }
+
+  .cover-tag {
+    display: inline-block;
+    font-size: 8pt;
+    color: #1d5b79;
+    border: 1px solid #1d5b79;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .cover h1 {
+    font-size: 22pt;
+    line-height: 1.2;
+    color: #0f2940;
+    margin-bottom: 10px;
+  }
+
+  .cover-sub {
+    font-size: 10.2pt;
+    color: #334155;
+    line-height: 1.46;
+    margin-bottom: 26px;
+    max-width: 94%;
+  }
+
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 24px 0;
+    font-size: 8.5pt;
+  }
+
+  .cover-meta td {
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 5.5px 5px;
+    background: transparent !important;
+  }
+
+  .cover-meta td:first-child {
+    width: 30%;
+    color: #64748b;
+    font-weight: 700;
+  }
+
+  .tip-box {
+    background: #f0f6fa;
+    border: 1px solid #b6d0df;
+    border-left: 3.5px solid #1d5b79;
+    padding: 6px 9px;
+    margin: 6px 0;
+    font-size: 7.9pt;
+    line-height: 1.36;
+    page-break-inside: avoid;
+  }
+
+  .oral-box {
+    background: #f5f9f4;
+    border: 1px solid #b9d4b4;
+    border-left: 3.5px solid #2e6f40;
+    padding: 6px 9px;
+    margin: 6px 0 7px 0;
+    font-size: 7.9pt;
+    line-height: 1.36;
+    page-break-inside: avoid;
+  }
+
+  .oral-box strong {
+    color: #215730;
+  }
+
+  .warn-box {
+    background: #fdf8ee;
+    border: 1px solid #e5cfa2;
+    border-left: 3.5px solid #a66f14;
+    padding: 6px 9px;
+    margin: 6px 0 7px 0;
+    font-size: 7.9pt;
+    line-height: 1.36;
+    page-break-inside: avoid;
+  }
+
+  .toc {
+    margin-top: 16px;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 10px;
+  }
+
+  .toc h3 {
+    margin-top: 0;
+    margin-bottom: 6px;
+  }
+
+  .toc-grid {
+    display: flex;
+    gap: 20px;
+    font-size: 8.2pt;
+  }
+
+  .toc-grid > div {
+    flex: 1;
+  }
+
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 2.5px 0;
+    border-bottom: 1px dotted #cbd5e1;
+  }
+
+  .two-col {
+    display: flex;
+    gap: 10px;
+    margin: 5px 0;
+  }
+
+  .two-col > div {
+    flex: 1;
+  }
+
+  .kicker {
+    font-size: 7.2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    margin-bottom: 1px;
+    font-weight: 700;
+  }
+
+  .diagram-wrap {
+    margin: 6px 0 7px 0;
+    padding: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fcfdfe;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  .diagram-wrap svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .diagram-caption {
+    font-size: 7.3pt;
+    color: #475569;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .qa-item {
+    margin-bottom: 4.5px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e2e8f0;
+    page-break-inside: avoid;
+  }
+
+  .qa-q {
+    font-weight: 700;
+    color: #153e5c;
+    margin-bottom: 1px;
+    font-size: 8pt;
+  }
+
+  .qa-a {
+    font-size: 7.7pt;
+    color: #334155;
+    margin: 0;
+    line-height: 1.32;
+  }
+
+  .small {
+    font-size: 7.4pt;
+    color: #475569;
+  }
+
+  .badge-where {
+    display: inline-block;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 7pt;
+    background: #e6eff4;
+    color: #153e5c;
+    padding: 1px 4px;
+    border-radius: 2px;
+    margin-right: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 : COUVERTURE ==================== -->
+<div class="cover">
+  <div class="cover-school">
+    École Marocaine des Sciences de l'Ingénieur (EMSI) &nbsp;·&nbsp; Module DevOps &nbsp;·&nbsp; 2025–2026
+  </div>
+
+  <span class="cover-tag">Guide de présentation</span>
+  <h1>Tous les TP DevOps réunis dans le projet EduPredict AI</h1>
+  <p class="cover-sub">
+    Document simple pour comprendre chaque concept mis en place sur le projet
+    <strong>PredictionSystem</strong>, savoir exactement dans quel fichier il se trouve,
+    et pouvoir l'expliquer calmement à l'oral même sans être spécialiste DevOps.
+  </p>
+
+  <table class="cover-meta">
+    <tr>
+      <td>Projet support</td>
+      <td><code>PredictionSystem</code> — EduPredict AI (Python 3.11 / Scikit-Learn / Streamlit)</td>
+    </tr>
+    <tr>
+      <td>Étudiant / Auteur</td>
+      <td>Mehdi Amchich (filière DSIC, 5<sup>e</sup> année)</td>
+    </tr>
+    <tr>
+      <td>Dépôt d'origine</td>
+      <td>https://github.com/mehdiamc/PredictionSystem</td>
+    </tr>
+    <tr>
+      <td>Branche de travail</td>
+      <td><code>feat/devops-complet</code> (modifications propres, dépôt distant intact)</td>
+    </tr>
+    <tr>
+      <td>TP couverts</td>
+      <td>9 TP : Git, Azure Repos, Trello &amp; Confluence, Docker, Dockerfile, Compose, GitHub Actions, Azure Pipelines, Terraform</td>
+    </tr>
+    <tr>
+      <td>Vérification locale</td>
+      <td>13 tests unitaires réussis &nbsp;·&nbsp; couverture : 75 % &nbsp;·&nbsp; lint <code>ruff</code> OK</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>Comment utiliser ce guide avant de passer devant le prof :</strong>
+    tu n'as pas besoin d'apprendre le code par cœur. Pour chaque chapitre, retiens surtout
+    trois choses : <em>à quoi ça sert en français simple</em>, <em>quel fichier ouvrir à l'écran</em>,
+    et l'encadré vert <em>« Comment le dire à l'oral »</em>. La page 9 donne un déroulé complet de
+    5 à 7 minutes, et la page 10 répond aux questions classiques du jury.
+  </div>
+
+  <div class="toc">
+    <h3>Sommaire</h3>
+    <div class="toc-grid">
+      <div>
+        <div class="toc-item"><span>1. Le projet en 30 secondes</span><span>p. 2</span></div>
+        <div class="toc-item"><span>2. Tableau : quel TP est où ?</span><span>p. 2</span></div>
+        <div class="toc-item"><span>3. Git &amp; Azure Repos</span><span>p. 3</span></div>
+        <div class="toc-item"><span>4. Trello &amp; Confluence</span><span>p. 4</span></div>
+        <div class="toc-item"><span>5. Docker &amp; Dockerfile optimisé</span><span>p. 5</span></div>
+      </div>
+      <div>
+        <div class="toc-item"><span>6. Docker Compose &amp; réseaux</span><span>p. 6</span></div>
+        <div class="toc-item"><span>7. CI/CD : GitHub Actions &amp; Azure</span><span>p. 7</span></div>
+        <div class="toc-item"><span>8. Terraform (Infrastructure as Code)</span><span>p. 8</span></div>
+        <div class="toc-item"><span>9. Déroulé oral (5–7 min)</span><span>p. 9</span></div>
+        <div class="toc-item"><span>10. Questions jury &amp; checklist</span><span>p. 10</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 : VUE D'ENSEMBLE ==================== -->
+<div class="page-break"></div>
+<div class="kicker">Vue d'ensemble</div>
+<h2>1. Le projet en 30 secondes (avant / après)</h2>
+
+<p>
+  <strong>EduPredict AI</strong> (dépôt <code>PredictionSystem</code>) est une application web déjà
+  réalisée pour le PFA. Elle permet d'estimer le niveau scolaire d'un étudiant
+  (<em>Faible</em>, <em>Moyen</em> ou <em>Élevé</em>) à partir de ses habitudes de travail et de son
+  profil socio-éducatif. Le cœur du projet est écrit en <strong>Python</strong> avec
+  <strong>Streamlit</strong> pour l'interface et <strong>Scikit-Learn</strong> pour les modèles.
+</p>
+
+<div class="two-col">
+  <div class="warn-box">
+    <strong>Avant ce travail</strong><br>
+    • Une application qui tournait surtout sur le PC du développeur.<br>
+    • Un <code>Dockerfile</code> très simple (en <code>root</code>, sans <code>.dockerignore</code>).<br>
+    • Aucun lancement multi-services ni base d'historique.<br>
+    • Aucun test lancé automatiquement à chaque modification.<br>
+    • Pas d'infrastructure décrite en code (Terraform).
+  </div>
+  <div class="oral-box">
+    <strong>Après l'ajout DevOps</strong><br>
+    • Code proprement versionné sur une branche dédiée.<br>
+    • Image Docker multi-stage, légère et non-root.<br>
+    • Stack complète (Nginx + App + PostgreSQL + Redis + Adminer) lancée en 1 commande.<br>
+    • Pipelines CI/CD (GitHub Actions + équivalent Azure Pipelines).<br>
+    • Infrastructure Terraform réutilisable pour <code>dev</code>, <code>recette</code> et <code>prod</code>.
+  </div>
+</div>
+
+<h2>2. Tableau récapitulatif : quel TP est où ?</h2>
+<p class="small">
+  Si le prof demande « montrez-moi où vous avez appliqué tel TP », regarde simplement la colonne de droite.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%;">TP du module</th>
+      <th style="width:43%;">Ce qu'on a mis en place</th>
+      <th style="width:35%;">Fichier(s) à ouvrir</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Git (SCM)</strong></td>
+      <td>Dépôt, commits clairs, fichier <code>.gitignore</code> complet (exclut secrets, cache et state Terraform), branche dédiée.</td>
+      <td><code>.gitignore</code>, historique Git</td>
+    </tr>
+    <tr>
+      <td><strong>Azure Repos (Git)</strong></td>
+      <td>Convention <code>main</code> / <code>develop</code> / <code>feature/*</code>, Pull Requests, relecture et gestion des conflits.</td>
+      <td><code>docs/workflow_git_et_pr.md</code></td>
+    </tr>
+    <tr>
+      <td><strong>Trello &amp; Confluence</strong></td>
+      <td>Tableau Kanban 5 listes, user stories, règles d'automatisation, wiki, guide d'installation, ADR et post-mortem.</td>
+      <td><code>docs/trello_confluence/kit_trello.md</code><br><code>docs/trello_confluence/kit_confluence.md</code></td>
+    </tr>
+    <tr>
+      <td><strong>Docker (bases &amp; Hub)</strong></td>
+      <td>Image versionnée <code>mehdiamchiche/edupredict-ai:1.0.0</code>, tags, volumes nommés, push via jeton d'accès.</td>
+      <td><code>README.md</code>, job <code>docker</code> CI</td>
+    </tr>
+    <tr>
+      <td><strong>Bon Dockerfile</strong></td>
+      <td>Multi-stage build, <code>python:3.11-slim</code>, cache des dépendances, <code>USER appuser</code>, <code>LABEL</code>, <code>HEALTHCHECK</code>, forme exec, <code>.dockerignore</code>.</td>
+      <td><code>Dockerfile</code><br><code>.dockerignore</code></td>
+    </tr>
+    <tr>
+      <td><strong>Docker Compose</strong></td>
+      <td>Nginx (reverse proxy WebSocket), App Streamlit, PostgreSQL, Redis, Adminer (profil <code>outils</code>), 2 réseaux isolés, volumes, <code>.env</code>, santé.</td>
+      <td><code>compose.yaml</code>, <code>proxy/default.conf</code>, <code>db/init.sql</code>, <code>.env.example</code></td>
+    </tr>
+    <tr>
+      <td><strong>GitHub Actions</strong></td>
+      <td>Déclencheurs push/PR/tag/manuel, matrice OS×Python, artefacts <code>if: always()</code>, couverture, environnement <code>recette</code> avec approbation, Docker Hub, release.</td>
+      <td><code>.github/workflows/ci.yml</code><br><code>pyproject.toml</code></td>
+    </tr>
+    <tr>
+      <td><strong>Azure Pipelines</strong></td>
+      <td>Équivalent multi-stages (<code>Build</code>, <code>DeployRecette</code>, <code>Image</code>) avec cache pip, tests JUnit, couverture Cobertura et artefact.</td>
+      <td><code>azure-pipelines.yml</code></td>
+    </tr>
+    <tr>
+      <td><strong>Terraform (IaC)</strong></td>
+      <td>Provider Docker, variables validées, mot de passe sensible, <code>locals</code>, module <code>data_services</code>, workspaces <code>dev</code>/<code>recette</code>/<code>prod</code>.</td>
+      <td><code>infra/main.tf</code>, <code>variables.tf</code>, <code>outputs.tf</code>, <code>infra/modules/data_services/</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="small">
+  <strong>Petit détail utile si le prof le remarque :</strong> dans les TP, le projet d'exemple
+  (<em>RoomBook</em>) était en Java/Maven. Notre projet réel <em>EduPredict AI</em> est en
+  Python/Streamlit : on a donc gardé exactement les mêmes mécanismes DevOps en les adaptant
+  proprement (voir le tableau de correspondance en page 7).
+</p>
+
+<div class="tip-box">
+  <strong>Pourquoi on a ajouté <code>src/history_store.py</code> :</strong> à l'origine,
+  l'application n'utilisait ni base de données ni cache. Ce petit fichier optionnel enregistre les
+  prédictions dans PostgreSQL et compte les visites dans Redis <em>seulement quand Docker Compose ou
+  Terraform sont lancés</em>. En local simple sans base de données, l'application fonctionne toujours
+  normalement sans erreur.
+</div>
+
+<!-- ==================== PAGE 3 : GIT & AZURE REPOS ==================== -->
+<div class="page-break"></div>
+<div class="kicker">TP 1 &amp; TP 2 · Gestion de version</div>
+<h2>3. Git &amp; Azure Repos (branches, Pull Requests, conflits)</h2>
+
+<h3>C'est quoi en mots simples ?</h3>
+<p>
+  Git fonctionne comme une <strong>machine à remonter le temps partagée</strong> pour le code.
+  Au lieu d'avoir des dossiers <code>projet_v1</code>, <code>projet_final</code>,
+  <code>projet_final_v2</code>, chaque changement est enregistré avec un message (un <em>commit</em>).
+  Les <strong>branches</strong> permettent de travailler sur une nouveauté sans toucher à la version
+  stable (<code>main</code>), exactement comme faire un brouillon avant de recopier au propre.
+</p>
+
+<h3>Pourquoi on l'a mis dans le projet ?</h3>
+<ul>
+  <li>Ne jamais envoyer de fichiers privés ou lourds sur GitHub grâce au fichier <code>.gitignore</code> (mots de passe <code>.env</code>, cache Python, rapports temporaires, état Terraform <code>*.tfstate</code>).</li>
+  <li>Empêcher quelqu'un de casser la version principale <code>main</code> : on passe par une branche de travail (<code>feat/devops-complet</code>) et une <strong>Pull Request (PR)</strong> relue et testée automatiquement avant la fusion.</li>
+  <li>Montrer qu'on sait collaborer en équipe : résolution des conflits quand deux personnes modifient la même ligne, puis approbation et <em>merge</em>.</li>
+</ul>
+
+<h3>Où le montrer exactement ?</h3>
+<p><span class="badge-where">.gitignore</span> Extrait des ajouts de sécurité et d'hygiène :</p>
+<pre># Secrets et variables d'environnement (ne jamais committer)
+.env
+.env.*
+!.env.example
+*.secret
+
+# Terraform (garder .terraform.lock.hcl versionné !)
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*</pre>
+
+<p><span class="badge-where">docs/workflow_git_et_pr.md</span> Contient le schéma de travail des branches :</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%;">Branche</th>
+      <th style="width:46%;">Rôle</th>
+      <th style="width:30%;">Règle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>main</code></td>
+      <td>Version officielle et stable du projet</td>
+      <td>Protégée (pas de push direct, PR + CI obligatoire)</td>
+    </tr>
+    <tr>
+      <td><code>develop</code></td>
+      <td>Branche d'intégration de l'équipe</td>
+      <td>Reçoit les fonctionnalités terminées</td>
+    </tr>
+    <tr>
+      <td><code>feature/*</code> ou <code>fix/*</code></td>
+      <td>Travail isolé sur une tâche ou un bug</td>
+      <td>Supprimée après fusion (ex. <code>feat/devops-complet</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Les 4 commandes de base à connaître</h3>
+<pre>git switch -c feature/ma-tache   # créer et basculer sur une nouvelle branche
+git status                       # vérifier les fichiers modifiés (et qu'aucun secret n'y est)
+git add . &amp;&amp; git commit -m "..." # enregistrer une étape en local avec un message clair
+git push -u origin feature/ma-tache  # envoyer la branche sur GitHub / Azure Repos</pre>
+
+<div class="oral-box">
+  <strong>Comment le dire à l'oral (2 phrases) :</strong><br>
+  « On ne modifie jamais directement la branche <code>main</code>. On crée une branche à part, on pousse
+  le travail, on ouvre une Pull Request qui déclenche automatiquement les tests, et on ne fusionne
+  que si tout est vert — tout en gardant le <code>.env</code> et les secrets hors de Git grâce au
+  <code>.gitignore</code>. »
+</div>
+
+<!-- ==================== PAGE 4 : TRELLO & CONFLUENCE ==================== -->
+<div class="page-break"></div>
+<div class="kicker">TP 3 · Collaboration &amp; suivi de projet</div>
+<h2>4. Trello &amp; Confluence (organisation &amp; documentation)</h2>
+
+<h3>C'est quoi en mots simples ?</h3>
+<p>
+  Dans une équipe, le code ne suffit pas : il faut aussi savoir <strong>qui fait quoi</strong> et
+  <strong>pourquoi on a fait tel choix</strong>.
+</p>
+<ul>
+  <li><strong>Trello</strong> est un tableau avec des post-it (des <em>cartes</em>) qu'on déplace de gauche à droite au fil de l'avancement. Il répond à : <em>« Où en est-on ? Qui fait quoi ? »</em></li>
+  <li><strong>Confluence</strong> est le cahier de notes partagé (un <em>wiki</em>) toujours à jour. Il évite d'envoyer dix fichiers Word par e-mail. Il répond à : <em>« Comment installer ? Pourquoi ce choix ? »</em></li>
+</ul>
+
+<h3>Où le montrer exactement ?</h3>
+<p>
+  Comme Trello et Confluence sont des sites web liés au compte Atlassian, tout le contenu prêt à
+  copier-coller se trouve dans le dossier <code>docs/trello_confluence/</code> :
+</p>
+<ul>
+  <li><span class="badge-where">kit_trello.md</span> Espace <code>EduPredict AI – Équipe EMSI</code>, tableau <code>Sprint DevOps</code>, 5 colonnes, 8 <em>user stories</em> avec critères d'acceptation, étiquettes colorées, checklist <em>Définition de terminé</em>, 2 règles d'automatisation (Butler) et Power-Ups (GitHub, Confluence, Calendrier).</li>
+  <li><span class="badge-where">kit_confluence.md</span> Arborescence complète : Accueil, Exigences produit, Compte rendu de réunion daté, Guide d'installation en local, Décision technique (<code>ADR-001</code>) et Post-mortem factuel.</li>
+</ul>
+
+<h3>Le flux Kanban (les 5 colonnes du tableau Trello)</h3>
+<div class="diagram-wrap">
+  <svg width="620" height="82" viewBox="0 0 620 82" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="14" width="106" height="52" rx="4" fill="#edf2f7" stroke="#1d5b79" stroke-width="1.3"/>
+    <text x="59" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="9.5" font-weight="bold" fill="#153e5c">Backlog</text>
+    <text x="59" y="51" text-anchor="middle" font-family="DejaVu Sans" font-size="7.5" fill="#475569">Idées à trier</text>
+
+    <line x1="112" y1="40" x2="128" y2="40" stroke="#1d5b79" stroke-width="1.4"/>
+    <polygon points="128,36 135,40 128,44" fill="#1d5b79"/>
+
+    <rect x="135" y="14" width="106" height="52" rx="4" fill="#edf2f7" stroke="#1d5b79" stroke-width="1.3"/>
+    <text x="188" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="9.2" font-weight="bold" fill="#153e5c">À faire (Sprint)</text>
+    <text x="188" y="51" text-anchor="middle" font-family="DejaVu Sans" font-size="7.5" fill="#475569">Planifié ce sprint</text>
+
+    <line x1="241" y1="40" x2="257" y2="40" stroke="#1d5b79" stroke-width="1.4"/>
+    <polygon points="257,36 264,40 257,44" fill="#1d5b79"/>
+
+    <rect x="264" y="14" width="106" height="52" rx="4" fill="#e6eff4" stroke="#1d5b79" stroke-width="1.3"/>
+    <text x="317" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="9.5" font-weight="bold" fill="#153e5c">En cours</text>
+    <text x="317" y="51" text-anchor="middle" font-family="DejaVu Sans" font-size="7.5" fill="#475569">En développement</text>
+
+    <line x1="370" y1="40" x2="386" y2="40" stroke="#1d5b79" stroke-width="1.4"/>
+    <polygon points="386,36 393,40 386,44" fill="#1d5b79"/>
+
+    <rect x="393" y="14" width="106" height="52" rx="4" fill="#fdf8ee" stroke="#a66f14" stroke-width="1.3"/>
+    <text x="446" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="9.5" font-weight="bold" fill="#7c4f0a">En revue</text>
+    <text x="446" y="51" text-anchor="middle" font-family="DejaVu Sans" font-size="7.5" fill="#6b5324">PR ouverte / tests</text>
+
+    <line x1="499" y1="40" x2="515" y2="40" stroke="#2e6f40" stroke-width="1.4"/>
+    <polygon points="515,36 522,40 515,44" fill="#2e6f40"/>
+
+    <rect x="522" y="14" width="92" height="52" rx="4" fill="#eef6ed" stroke="#2e6f40" stroke-width="1.3"/>
+    <text x="568" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="9.5" font-weight="bold" fill="#215730">Terminé</text>
+    <text x="568" y="51" text-anchor="middle" font-family="DejaVu Sans" font-size="7.5" fill="#3a6b44">Validé &amp; merged</text>
+  </svg>
+  <div class="diagram-caption">Une carte ne passe dans « Terminé » que lorsque la checklist (relecture PR, tests OK, doc à jour) est cochée.</div>
+</div>
+
+<h3>Exemples concrets préparés dans Confluence</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:28%;">Page Confluence</th>
+      <th style="width:72%;">Utilité pendant le projet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Guide « Installer en local »</strong></td>
+      <td>4 commandes pour cloner, créer <code>.env</code> et lancer l'app + encadré sur les erreurs fréquentes.</td>
+    </tr>
+    <tr>
+      <td><strong>Décision (ADR-001)</strong></td>
+      <td>Explique pourquoi on a gardé Python/Streamlit, choisi GitHub Actions (+ miroir Azure), PostgreSQL optionnel et Nginx.</td>
+    </tr>
+    <tr>
+      <td><strong>Post-mortem factuel</strong></td>
+      <td>Analyse un incident (ex. PR bloquée par un test de fuite de données) en cherchant des <em>causes techniques</em>, jamais des coupables.</td>
+    </tr>
+    <tr>
+      <td><strong>Smart Links</strong></td>
+      <td>Relie chaque carte Trello à sa page Confluence (et inversement) pour garder la traçabilité.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="oral-box">
+  <strong>Comment le dire à l'oral (2 phrases) :</strong><br>
+  « Pour la partie organisation, Trello suit l'avancement des tâches avec une colonne <em>En revue</em>
+  liée aux Pull Requests GitHub, et une règle automatique coche la checklist quand la carte passe en
+  <em>Terminé</em>. Confluence centralise la doc : guide d'installation, décisions techniques et
+  post-mortem. »
+</div>
+
+<!-- ==================== PAGE 5 : DOCKER & DOCKERFILE ==================== -->
+<div class="page-break"></div>
+<div class="kicker">TP 4 &amp; TP 5 · Conteneurisation</div>
+<h2>5. Docker &amp; Dockerfile optimisé</h2>
+
+<h3>C'est quoi en mots simples ?</h3>
+<p>
+  On entend souvent : <em>« ça marche sur mon PC mais pas sur le tien »</em>. Docker règle ce
+  problème en mettant l'application, sa bonne version de Python et toutes ses bibliothèques dans une
+  <strong>boîte fermée et portable</strong> appelée un <em>conteneur</em>.
+</p>
+<ul>
+  <li>L'<strong>image</strong>, c'est le moule (la recette enregistrée).</li>
+  <li>Le <strong>conteneur</strong>, c'est le gâteau fabriqué à partir du moule (ce qui tourne).</li>
+  <li>Le <strong>Dockerfile</strong>, c'est la liste écrite des étapes pour construire l'image.</li>
+  <li><strong>Docker Hub</strong>, c'est un magasin en ligne pour partager son image (comme GitHub mais pour les images Docker).</li>
+</ul>
+
+<h3>Ce qu'on a amélioré dans notre <code>Dockerfile</code></h3>
+<p>Au départ, le dépôt avait un Dockerfile de 14 lignes qui tournait en administrateur (<code>root</code>) et copiait tout le dossier. On l'a réécrit en appliquant les bonnes pratiques du TP :</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:27%;">Bonne pratique du TP</th>
+      <th style="width:39%;">Où dans <code>Dockerfile</code></th>
+      <th style="width:34%;">Pourquoi c'est important</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Multi-stage build</strong></td>
+      <td><code>FROM python:3.11-slim AS builder</code> puis <code>AS runtime</code></td>
+      <td>On prépare l'environnement Python d'un côté, puis on ne garde que le strict nécessaire à la fin.</td>
+    </tr>
+    <tr>
+      <td><strong>Cache des couches</strong></td>
+      <td><code>COPY requirements.txt .</code> <em>avant</em> <code>COPY src/</code></td>
+      <td>Si tu changes une ligne de code, Docker ne réinstalle pas toutes les bibliothèques : rebuild ultra rapide.</td>
+    </tr>
+    <tr>
+      <td><strong>Image légère</strong></td>
+      <td><code>python:3.11-slim</code> + <code>--no-cache-dir</code></td>
+      <td>Évite les compilateurs inutiles et le cache pip qui gonflent l'image.</td>
+    </tr>
+    <tr>
+      <td><strong>Utilisateur non-root</strong></td>
+      <td><code>useradd appuser</code> + <code>USER appuser</code></td>
+      <td>Sécurité : si l'app a une faille, l'attaquant n'a pas les droits administrateur du conteneur.</td>
+    </tr>
+    <tr>
+      <td><strong>ARG, ENV &amp; LABEL</strong></td>
+      <td><code>ARG APP_VERSION</code>, <code>LABEL org.opencontainers...</code></td>
+      <td><code>ARG</code> sert pendant la construction ; <code>ENV</code> reste à l'exécution ; <code>LABEL</code> documente auteur/version.</td>
+    </tr>
+    <tr>
+      <td><strong>Forme exec + Healthcheck</strong></td>
+      <td><code>CMD ["streamlit", ...]</code> + <code>HEALTHCHECK</code></td>
+      <td>Arrêt propre (signal <code>SIGTERM</code>) et vérification automatique que l'app répond bien.</td>
+    </tr>
+    <tr>
+      <td><strong>Fichier <code>.dockerignore</code></strong></td>
+      <td>Racine du projet (<code>.dockerignore</code>)</td>
+      <td>Exclut <code>.git</code>, <code>.env</code>, <code>docs/</code>, <code>tests/</code>, <code>infra/</code> : aucun secret ni fichier inutile n'entre dans l'image.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><span class="badge-where">Dockerfile</span> Extrait clé de l'étape finale (<code>runtime</code>) :</p>
+<pre>FROM python:3.11-slim AS runtime
+ARG APP_VERSION=1.0.0
+LABEL org.opencontainers.image.authors="mehdiamchiche" \
+      org.opencontainers.image.version="${APP_VERSION}"
+RUN useradd --create-home --shell /bin/bash appuser
+COPY --from=builder /opt/venv /opt/venv
+COPY --chown=appuser:appuser app.py ./
+...
+USER appuser
+EXPOSE 8501
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]</pre>
+
+<div class="tip-box">
+  <strong>Partage sur Docker Hub :</strong> l'image est nommée
+  <code>mehdiamchiche/edupredict-ai:1.0.0</code>. On se connecte toujours avec un
+  <strong>jeton d'accès (Personal Access Token)</strong>, jamais avec son vrai mot de passe.
+</div>
+
+<div class="oral-box">
+  <strong>Comment le dire à l'oral (2 phrases) :</strong><br>
+  « On a transformé le Dockerfile simple en Dockerfile multi-stage : il installe les dépendances avant
+  de copier le code pour profiter du cache, exclut les fichiers sensibles avec <code>.dockerignore</code>,
+  et lance Streamlit avec un utilisateur non-root. L'image est prête à être publiée sur Docker Hub
+  sous <code>mehdiamchiche/edupredict-ai</code>. »
+</div>
+
+<!-- ==================== PAGE 6 : DOCKER COMPOSE ==================== -->
+<div class="page-break"></div>
+<div class="kicker">TP 6 · Multi-conteneurs</div>
+<h2>6. Docker Compose (architecture, réseaux &amp; volumes)</h2>
+
+<h3>C'est quoi en mots simples ?</h3>
+<p>
+  Une vraie application n'est presque jamais un seul conteneur. Au lieu de taper 4 ou 5 longues
+  commandes <code>docker run</code> à la main, <strong>Docker Compose</strong> permet de tout décrire
+  dans un seul fichier (<code>compose.yaml</code>) et de tout démarrer avec
+  <strong>une seule commande</strong> : <code>docker compose up -d --build</code>.
+</p>
+
+<div class="diagram-wrap">
+  <svg width="650" height="178" viewBox="0 0 650 178" xmlns="http://www.w3.org/2000/svg">
+    <!-- Zones réseaux -->
+    <rect x="132" y="10" width="290" height="156" rx="6" fill="#edf4f8" stroke="#1d5b79" stroke-dasharray="5,3" stroke-width="1.2"/>
+    <text x="142" y="25" font-family="DejaVu Sans" font-size="8" font-weight="bold" fill="#1d5b79">Réseau : frontend</text>
+
+    <rect x="304" y="10" width="336" height="156" rx="6" fill="#f4f2ee" stroke="#64748b" stroke-dasharray="5,3" stroke-width="1.2"/>
+    <text x="628" y="25" text-anchor="end" font-family="DejaVu Sans" font-size="8" font-weight="bold" fill="#475569">Réseau : backend (isolé)</text>
+
+    <!-- Navigateur -->
+    <rect x="6" y="64" width="84" height="48" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+    <text x="48" y="85" text-anchor="middle" font-family="DejaVu Sans" font-size="8.4" font-weight="bold" fill="#1e293b">Navigateur</text>
+    <text x="48" y="99" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.9" fill="#475569">localhost:8000</text>
+
+    <!-- Flèche Navigateur -> Proxy -->
+    <line x1="90" y1="88" x2="142" y2="88" stroke="#1d5b79" stroke-width="1.6"/>
+    <polygon points="142,84 149,88 142,92" fill="#1d5b79"/>
+    <rect x="97" y="72" width="33" height="12" fill="#ffffff"/>
+    <text x="113" y="81" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.6" fill="#1d5b79">8000:80</text>
+
+    <!-- Proxy -->
+    <rect x="150" y="59" width="102" height="58" rx="4" fill="#1d5b79" stroke="#153e5c" stroke-width="1.2"/>
+    <text x="201" y="80" text-anchor="middle" font-family="DejaVu Sans" font-size="8.8" font-weight="bold" fill="#ffffff">proxy (Nginx)</text>
+    <text x="201" y="94" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.8" fill="#dceaf2">nginx:1.27-alpine</text>
+    <text x="201" y="107" text-anchor="middle" font-family="DejaVu Sans" font-size="6.6" fill="#dceaf2">Seul port publié</text>
+
+    <!-- Flèche Proxy -> App -->
+    <line x1="252" y1="88" x2="312" y2="88" stroke="#1d5b79" stroke-width="1.6"/>
+    <polygon points="312,84 319,88 312,92" fill="#1d5b79"/>
+    <text x="280" y="81" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.4" fill="#1d5b79">app:8501</text>
+    <text x="280" y="100" text-anchor="middle" font-family="DejaVu Sans" font-size="6.1" fill="#475569">WebSocket</text>
+
+    <!-- App -->
+    <rect x="320" y="52" width="100" height="72" rx="4" fill="#ffffff" stroke="#1d5b79" stroke-width="1.7"/>
+    <text x="370" y="73" text-anchor="middle" font-family="DejaVu Sans" font-size="8.6" font-weight="bold" fill="#153e5c">app (Streamlit)</text>
+    <text x="370" y="87" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.8" fill="#475569">edupredict-ai</text>
+    <text x="370" y="100" text-anchor="middle" font-family="DejaVu Sans" font-size="6.6" fill="#2e6f40">healthcheck OK</text>
+    <text x="370" y="112" text-anchor="middle" font-family="DejaVu Sans" font-size="6.6" fill="#475569">scalable (--scale)</text>
+
+    <!-- Flèches App -> DB / Cache -->
+    <line x1="420" y1="72" x2="478" y2="57" stroke="#475569" stroke-width="1.4"/>
+    <polygon points="477,53 485,55 479,60" fill="#475569"/>
+    <text x="448" y="56" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.2" fill="#475569">db:5432</text>
+
+    <line x1="420" y1="104" x2="478" y2="119" stroke="#475569" stroke-width="1.4"/>
+    <polygon points="479,115 485,121 477,122" fill="#475569"/>
+    <text x="448" y="126" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.2" fill="#475569">cache:6379</text>
+
+    <!-- DB -->
+    <rect x="486" y="36" width="142" height="44" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+    <text x="557" y="54" text-anchor="middle" font-family="DejaVu Sans" font-size="8.4" font-weight="bold" fill="#1e293b">db (postgres:16-alpine)</text>
+    <text x="557" y="68" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.7" fill="#a66f14">volume: pgdata + init.sql</text>
+
+    <!-- Cache -->
+    <rect x="486" y="96" width="142" height="42" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+    <text x="557" y="114" text-anchor="middle" font-family="DejaVu Sans" font-size="8.4" font-weight="bold" fill="#1e293b">cache (redis:7-alpine)</text>
+    <text x="557" y="127" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.7" fill="#a66f14">volume: redisdata (AOF)</text>
+
+    <!-- Adminer profil -->
+    <text x="557" y="154" text-anchor="middle" font-family="DejaVu Sans" font-size="6.9" fill="#64748b">+ adminer (:8080) activable via --profile outils</text>
+  </svg>
+  <div class="diagram-caption">Le proxy ne partage aucun réseau avec la base ou Redis : il ne peut pas les joindre directement.</div>
+</div>
+
+<h3>Les 6 notions du TP présentes dans <code>compose.yaml</code></h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:26%;">Concept Compose</th>
+      <th style="width:74%;">Explication simple et emplacement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Reverse proxy (Nginx)</strong></td>
+      <td>Comme un réceptionniste d'hôtel : le visiteur ne passe que par le port <code>8000</code>. Configuré dans <code>proxy/default.conf</code> (compatible WebSockets Streamlit grâce aux headers <code>Upgrade</code>/<code>Connection</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Réseaux isolés</strong></td>
+      <td><code>frontend</code> (proxy + app) et <code>backend</code> (app + db + cache + adminer). Seule l'app fait le pont. Un <code>ping db</code> depuis <code>proxy</code> échoue volontairement.</td>
+    </tr>
+    <tr>
+      <td><strong>Volumes nommés</strong></td>
+      <td>Un conteneur est éphémère. <code>pgdata</code> et <code>redisdata</code> gardent l'historique et le compteur même après <code>docker compose down</code> (attention : <code>down -v</code> efface les données !).</td>
+    </tr>
+    <tr>
+      <td><strong>Fichier <code>.env</code></strong></td>
+      <td>Les mots de passe ne sont pas écrits en dur dans <code>compose.yaml</code>. On versionne <code>.env.example</code>, chacun crée son <code>.env</code> local ignoré par Git.</td>
+    </tr>
+    <tr>
+      <td><strong>Healthcheck &amp; ordre</strong></td>
+      <td><code>depends_on: condition: service_healthy</code> oblige l'app à attendre que Postgres et Redis soient vraiment <em>prêts</em> (pas juste lancés). <code>restart: unless-stopped</code> relance en cas de crash.</td>
+    </tr>
+    <tr>
+      <td><strong>Profil &amp; scaling</strong></td>
+      <td><code>adminer</code> est caché derrière <code>--profile outils</code>. Et on peut lancer plusieurs copies de l'app : <code>docker compose up -d --scale app=2</code> puis <code>restart proxy</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Commandes utiles pour la démo</h3>
+<pre>cp .env.example .env                      # 1. créer sa config locale
+docker compose up -d --build              # 2. tout construire et démarrer
+docker compose ps                         # 3. vérifier que tout est "(healthy)"
+docker compose exec proxy ping -c 1 db    # 4. prouver l'isolation (doit échouer)
+docker compose --profile outils up -d     # 5. activer Adminer sur http://localhost:8080</pre>
+
+<div class="oral-box">
+  <strong>Comment le dire à l'oral (2 phrases) :</strong><br>
+  « Avec <code>compose.yaml</code>, une seule commande lance Nginx, Streamlit, PostgreSQL et Redis.
+  Seul Nginx est accessible de l'extérieur, la base de données est isolée sur le réseau
+  <code>backend</code>, et les données sont conservées dans des volumes nommés même si on redémarre
+  les conteneurs. »
+</div>
+
+<!-- ==================== PAGE 7 : CI/CD ==================== -->
+<div class="page-break"></div>
+<div class="kicker">TP 7 &amp; TP 8 · Automatisation</div>
+<h2>7. CI/CD : GitHub Actions &amp; Azure Pipelines</h2>
+
+<h3>C'est quoi en mots simples ?</h3>
+<p>
+  La <strong>CI/CD</strong> est comme un <strong>contrôleur qualité automatique</strong> branché sur
+  le dépôt Git. Dès que quelqu'un pousse du code ou ouvre une Pull Request, un serveur distant
+  (un <em>runner</em>) récupère le projet, installe Python, vérifie la qualité du code et lance tous
+  les tests. Si un test échoue, la fusion dans <code>main</code> est bloquée : un bug n'atteint
+  jamais la version principale.
+</p>
+
+<div class="diagram-wrap">
+  <svg width="640" height="122" viewBox="0 0 640 122" xmlns="http://www.w3.org/2000/svg">
+    <!-- Trigger -->
+    <rect x="6" y="40" width="90" height="44" rx="4" fill="#153e5c"/>
+    <text x="51" y="59" text-anchor="middle" font-family="DejaVu Sans" font-size="8" font-weight="bold" fill="#ffffff">push / PR</text>
+    <text x="51" y="72" text-anchor="middle" font-family="DejaVu Sans" font-size="7" fill="#dceaf2">tag v* / manuel</text>
+
+    <line x1="96" y1="62" x2="118" y2="62" stroke="#1d5b79" stroke-width="1.4"/>
+    <polygon points="118,58 125,62 118,66" fill="#1d5b79"/>
+
+    <!-- Matrice -->
+    <rect x="125" y="10" width="150" height="102" rx="4" fill="#edf4f8" stroke="#1d5b79" stroke-width="1.2"/>
+    <text x="200" y="24" text-anchor="middle" font-family="DejaVu Sans" font-size="7.8" font-weight="bold" fill="#153e5c">job build (matrice ×4)</text>
+    <rect x="135" y="30" width="130" height="17" rx="2" fill="#1d5b79"/>
+    <text x="200" y="41.5" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.8" fill="#ffffff">ubuntu · Python 3.11</text>
+    <rect x="135" y="50" width="130" height="17" rx="2" fill="#1d5b79"/>
+    <text x="200" y="61.5" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.8" fill="#ffffff">ubuntu · Python 3.12</text>
+    <rect x="135" y="70" width="130" height="17" rx="2" fill="#3a728f"/>
+    <text x="200" y="81.5" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.8" fill="#ffffff">windows · Python 3.11</text>
+    <rect x="135" y="90" width="130" height="17" rx="2" fill="#3a728f"/>
+    <text x="200" y="101.5" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="6.8" fill="#ffffff">windows · Python 3.12</text>
+
+    <line x1="275" y1="62" x2="298" y2="62" stroke="#1d5b79" stroke-width="1.4"/>
+    <polygon points="298,58 305,62 298,66" fill="#1d5b79"/>
+
+    <!-- Package -->
+    <rect x="305" y="36" width="126" height="52" rx="4" fill="#e6eff4" stroke="#1d5b79" stroke-width="1.3"/>
+    <text x="368" y="54" text-anchor="middle" font-family="DejaVu Sans" font-size="8.6" font-weight="bold" fill="#153e5c">package</text>
+    <text x="368" y="67" text-anchor="middle" font-family="DejaVu Sans" font-size="6.9" fill="#334155">couverture XML/HTML</text>
+    <text x="368" y="78" text-anchor="middle" font-family="DejaVu Sans" font-size="6.9" fill="#334155">+ artefact app-bundle</text>
+
+    <!-- Flèches vers 3 jobs -->
+    <line x1="431" y1="50" x2="466" y2="24" stroke="#a66f14" stroke-width="1.3"/>
+    <polygon points="463,21 471,21 467,28" fill="#a66f14"/>
+
+    <line x1="431" y1="62" x2="466" y2="62" stroke="#1d5b79" stroke-width="1.3"/>
+    <polygon points="466,58 473,62 466,66" fill="#1d5b79"/>
+
+    <line x1="431" y1="74" x2="466" y2="100" stroke="#2e6f40" stroke-width="1.3"/>
+    <polygon points="467,96 471,103 463,103" fill="#2e6f40"/>
+
+    <!-- deploy-recette -->
+    <rect x="473" y="8" width="158" height="32" rx="3" fill="#fdf8ee" stroke="#a66f14" stroke-width="1.2"/>
+    <text x="552" y="22" text-anchor="middle" font-family="DejaVu Sans" font-size="7.8" font-weight="bold" fill="#7c4f0a">deploy-recette (main)</text>
+    <text x="552" y="33" text-anchor="middle" font-family="DejaVu Sans" font-size="6.6" fill="#6b5324">approbation humaine requise</text>
+
+    <!-- docker -->
+    <rect x="473" y="46" width="158" height="32" rx="3" fill="#edf4f8" stroke="#1d5b79" stroke-width="1.2"/>
+    <text x="552" y="60" text-anchor="middle" font-family="DejaVu Sans" font-size="7.8" font-weight="bold" fill="#153e5c">docker (main)</text>
+    <text x="552" y="71" text-anchor="middle" font-family="DejaVu Sans" font-size="6.6" fill="#334155">push Docker Hub (secrets)</text>
+
+    <!-- release -->
+    <rect x="473" y="84" width="158" height="32" rx="3" fill="#eef6ed" stroke="#2e6f40" stroke-width="1.2"/>
+    <text x="552" y="98" text-anchor="middle" font-family="DejaVu Sans" font-size="7.8" font-weight="bold" fill="#215730">release (tag v*)</text>
+    <text x="552" y="109" text-anchor="middle" font-family="DejaVu Sans" font-size="6.6" fill="#3a6b44">archive + notes de version</text>
+  </svg>
+  <div class="diagram-caption">Workflow défini dans <code>.github/workflows/ci.yml</code> (les 4 jobs de la matrice tournent en parallèle).</div>
+</div>
+
+<h3>Où le montrer exactement ?</h3>
+<ul>
+  <li><span class="badge-where">.github/workflows/ci.yml</span> Pipeline complet GitHub Actions (cache <code>pip</code>, lint <code>ruff</code>, tests <code>pytest</code>, résumé dans <code>$GITHUB_STEP_SUMMARY</code>, artefacts conservés même après un échec grâce à <code>if: always()</code>, matrice, approbation <code>recette</code>, secrets Docker Hub, release).</li>
+  <li><span class="badge-where">azure-pipelines.yml</span> Équivalent direct pour Azure DevOps (3 stages : <code>Build</code>, <code>DeployRecette</code>, <code>Image</code>).</li>
+  <li><span class="badge-where">pyproject.toml</span> Configuration de <code>pytest</code>, de la couverture (<code>coverage.xml</code>) et du linter <code>ruff</code>.</li>
+</ul>
+
+<h3>Tableau de correspondance (si le jury compare les TP)</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:26%;">Notion</th>
+      <th style="width:24%;">TP RoomBook (Java)</th>
+      <th style="width:25%;">Notre Azure Pipelines</th>
+      <th style="width:25%;">Notre GitHub Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fichier pipeline</td>
+      <td><code>azure-pipelines.yml</code></td>
+      <td><code>azure-pipelines.yml</code></td>
+      <td><code>.github/workflows/ci.yml</code></td>
+    </tr>
+    <tr>
+      <td>Déclencheurs</td>
+      <td><code>trigger</code> / <code>pr</code></td>
+      <td><code>trigger: [main]</code>, <code>pr: [main]</code></td>
+      <td><code>on: push, pull_request, tags</code></td>
+    </tr>
+    <tr>
+      <td>Cache dépendances</td>
+      <td><code>Cache@2</code> (<code>~/.m2</code>)</td>
+      <td><code>Cache@2</code> (pip)</td>
+      <td><code>setup-python</code> (<code>cache: pip</code>)</td>
+    </tr>
+    <tr>
+      <td>Tests &amp; couverture</td>
+      <td><code>mvn verify</code> + JaCoCo</td>
+      <td><code>pytest --cov</code> + Cobertura</td>
+      <td><code>pytest --cov</code> + résumé</td>
+    </tr>
+    <tr>
+      <td>Enchaînement</td>
+      <td><code>stages</code> / <code>dependsOn</code></td>
+      <td><code>dependsOn: Build</code></td>
+      <td><code>needs: build</code> / <code>needs: package</code></td>
+    </tr>
+    <tr>
+      <td>Artefact transmis</td>
+      <td><code>PublishPipelineArtifact@1</code></td>
+      <td><code>PublishPipelineArtifact@1</code></td>
+      <td><code>actions/upload-artifact@v4</code></td>
+    </tr>
+    <tr>
+      <td>Publication Docker</td>
+      <td><code>Docker@2</code> (connexion)</td>
+      <td><code>Docker@2</code> (<code>buildAndPush</code>)</td>
+      <td><code>vars.*</code> + <code>secrets.*</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="oral-box">
+  <strong>Comment le dire à l'oral (2 phrases) :</strong><br>
+  « À chaque push ou Pull Request, GitHub Actions lance 13 tests sur Linux et Windows
+  avec Python 3.11 et 3.12, mesure la couverture (75 %) et garde les rapports même en
+  cas d'échec. Sur <code>main</code>, le pipeline attend une validation humaine pour la recette puis
+  publie l'image sur Docker Hub avec des secrets masqués ; on a aussi fourni le fichier équivalent
+  pour Azure Pipelines. »
+</div>
+
+<!-- ==================== PAGE 8 : TERRAFORM ==================== -->
+<div class="page-break"></div>
+<div class="kicker">TP 9 · Infrastructure as Code (IaC)</div>
+<h2>8. Terraform (décrire l'infrastructure en code)</h2>
+
+<h3>C'est quoi en mots simples ?</h3>
+<p>
+  Terraform fonctionne comme un <strong>plan d'architecte intelligent</strong>. Au lieu de cliquer
+  partout ou de recréer à la main des réseaux, des volumes et des conteneurs pour <em>dev</em>,
+  <em>recette</em> et <em>prod</em>, on écrit ce qu'on veut dans des fichiers <code>.tf</code>.
+  Avant de toucher quoi que ce soit, Terraform compare ton plan à ce qui existe déjà (le
+  <em>state</em>) et t'affiche ce qu'il va ajouter (<code>+</code>), modifier (<code>~</code>),
+  remplacer (<code>-/+</code>) ou supprimer (<code>-</code>).
+</p>
+
+<div class="diagram-wrap">
+  <svg width="640" height="122" viewBox="0 0 640 122" xmlns="http://www.w3.org/2000/svg">
+    <!-- Fichiers racine -->
+    <rect x="10" y="16" width="160" height="90" rx="4" fill="#edf4f8" stroke="#1d5b79" stroke-width="1.3"/>
+    <text x="90" y="34" text-anchor="middle" font-family="DejaVu Sans" font-size="8.6" font-weight="bold" fill="#153e5c">Dossier infra/</text>
+    <text x="22" y="51" font-family="DejaVu Sans Mono" font-size="7.2" fill="#1e293b">versions.tf  (provider)</text>
+    <text x="22" y="64" font-family="DejaVu Sans Mono" font-size="7.2" fill="#1e293b">variables.tf (validation)</text>
+    <text x="22" y="77" font-family="DejaVu Sans Mono" font-size="7.2" fill="#1e293b">main.tf      (ressources)</text>
+    <text x="22" y="90" font-family="DejaVu Sans Mono" font-size="7.2" fill="#1e293b">outputs.tf   (URLs)</text>
+
+    <line x1="170" y1="61" x2="206" y2="61" stroke="#1d5b79" stroke-width="1.4"/>
+    <polygon points="206,57 213,61 206,65" fill="#1d5b79"/>
+
+    <!-- Module -->
+    <rect x="213" y="22" width="175" height="78" rx="4" fill="#fdf8ee" stroke="#a66f14" stroke-width="1.3"/>
+    <text x="300" y="40" text-anchor="middle" font-family="DejaVu Sans" font-size="8.4" font-weight="bold" fill="#7c4f0a">module "data_services"</text>
+    <text x="300" y="56" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="7" fill="#334155">pgdata + redisdata</text>
+    <text x="300" y="70" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="7" fill="#334155">postgres + redis + adminer</text>
+    <text x="300" y="84" text-anchor="middle" font-family="DejaVu Sans" font-size="6.8" fill="#6b5324">alias DNS : db, cache</text>
+
+    <line x1="388" y1="61" x2="424" y2="61" stroke="#1d5b79" stroke-width="1.4"/>
+    <polygon points="424,57 431,61 424,65" fill="#1d5b79"/>
+
+    <!-- Workspaces -->
+    <rect x="431" y="12" width="198" height="28" rx="3" fill="#ffffff" stroke="#1d5b79" stroke-width="1.2"/>
+    <text x="530" y="29" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="7.4" fill="#153e5c">default (dev) · proxy :8000 / adm :8080</text>
+
+    <rect x="431" y="47" width="198" height="28" rx="3" fill="#ffffff" stroke="#a66f14" stroke-width="1.2"/>
+    <text x="530" y="64" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="7.4" fill="#7c4f0a">recette       · proxy :8001 / adm :8081</text>
+
+    <rect x="431" y="82" width="198" height="28" rx="3" fill="#eef6ed" stroke="#2e6f40" stroke-width="1.2"/>
+    <text x="530" y="99" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="7.4" fill="#215730">prod          · proxy :8002 / adm :8082</text>
+  </svg>
+  <div class="diagram-caption">Même code Terraform, trois environnements complètement isolés (réseaux, volumes et state séparés).</div>
+</div>
+
+<h3>Ce qu'on a repris du TP Terraform dans <code>infra/</code></h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:27%;">Notion du TP</th>
+      <th style="width:32%;">Fichier</th>
+      <th style="width:41%;">À quoi ça sert ici</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Provider &amp; version lock</strong></td>
+      <td><code>infra/versions.tf</code></td>
+      <td>Utilise <code>kreuzwerker/docker</code> (<code>~&gt; 3.0</code>). Le fichier <code>.terraform.lock.hcl</code> est gardé dans Git pour figer les versions.</td>
+    </tr>
+    <tr>
+      <td><strong>Variables &amp; validation</strong></td>
+      <td><code>infra/variables.tf</code></td>
+      <td>Refuse tout environnement autre que <code>dev</code>, <code>recette</code> ou <code>prod</code>. Marque <code>db_password</code> en <code>sensitive = true</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Secrets hors du code</strong></td>
+      <td><code>TF_VAR_db_password</code></td>
+      <td>Le mot de passe passe par variable d'environnement, jamais dans <code>terraform.tfvars</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Module réutilisable</strong></td>
+      <td><code>infra/modules/data_services/</code></td>
+      <td>Regroupe la base PostgreSQL, Redis, Adminer et les volumes dans un bloc propre et réutilisable.</td>
+    </tr>
+    <tr>
+      <td><strong>Locals &amp; Workspaces</strong></td>
+      <td><code>infra/main.tf</code></td>
+      <td>Calcule le préfixe selon le workspace actif pour éviter toute collision entre environnements.</td>
+    </tr>
+    <tr>
+      <td><strong>State &amp; Drift</strong></td>
+      <td><code>infra/.gitignore</code></td>
+      <td>Le fichier <code>*.tfstate</code> (qui peut contenir des secrets en clair) n'est <strong>jamais</strong> committé. Si un conteneur est supprimé à la main, <code>terraform plan</code> détecte l'écart (<em>drift</em>) et propose de recréer uniquement ce qui manque.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Cycle de vie des commandes Terraform</h3>
+<pre>cd infra
+export TF_VAR_db_password='Un-Mot-De-Passe-Solide'   # secret fourni sans fichier Git
+terraform init                                       # télécharge le provider Docker
+terraform fmt &amp;&amp; terraform validate                  # vérifie la syntaxe
+terraform plan                                       # aperçu sans rien modifier (+ / ~ / -/+)
+terraform apply                                      # crée réellement l'infrastructure
+terraform workspace new recette &amp;&amp; terraform apply   # clone un environnement isolé</pre>
+
+<div class="oral-box">
+  <strong>Comment le dire à l'oral (2 phrases) :</strong><br>
+  « Dans <code>infra/</code>, toute l'infrastructure est décrite en code avec un module réutilisable
+  pour les données et trois workspaces (<code>dev</code>, <code>recette</code>, <code>prod</code>).
+  Avant d'appliquer, <code>terraform plan</code> montre exactement ce qui va changer, et le fichier
+  <code>.tfstate</code> reste exclu de Git parce qu'il peut contenir des valeurs sensibles. »
+</div>
+
+<!-- ==================== PAGE 9 : DÉROULÉ ORAL ==================== -->
+<div class="page-break"></div>
+<div class="kicker">Préparation à la soutenance</div>
+<h2>9. Déroulé de présentation oral (5 à 7 minutes)</h2>
+
+<p>
+  Garde tes onglets ouverts dans l'ordre ci-dessous : VS Code (avec le projet), le navigateur sur
+  GitHub Actions, et éventuellement Docker Desktop ou le tableau Trello. Tu avances tranquillement
+  en suivant ce fil.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:13%;">Temps</th>
+      <th style="width:27%;">Ce que tu montres à l'écran</th>
+      <th style="width:60%;">Ce que tu dis (avec tes mots)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>0:00 – 0:45</strong><br>Intro</td>
+      <td>Page d'accueil du <code>README.md</code> (ou l'app Streamlit sur <code>:8000</code>)</td>
+      <td>« On est parti de mon projet PFA <em>EduPredict AI</em> (prédiction académique en Python/Streamlit). L'objectif était de réunir tous les concepts des 9 TP DevOps dans un seul projet cohérent et automatisé. »</td>
+    </tr>
+    <tr>
+      <td><strong>0:45 – 1:30</strong><br>Git &amp; Collab</td>
+      <td><code>.gitignore</code>, <code>docs/trello_confluence/</code> (ou Trello)</td>
+      <td>« On travaille sur une branche dédiée plutôt que sur <code>main</code>, avec des Pull Requests obligatoires. Le <code>.gitignore</code> protège les secrets et le state Terraform. Côté organisation, tout le suivi et la documentation sont préparés dans les kits Trello et Confluence. »</td>
+    </tr>
+    <tr>
+      <td><strong>1:30 – 2:30</strong><br>Dockerfile</td>
+      <td><code>Dockerfile</code> et <code>.dockerignore</code></td>
+      <td>« On a optimisé le Dockerfile en multi-stage build : les dépendances sont installées avant le code pour profiter du cache, l'image finale est légère, exclut les fichiers inutiles via <code>.dockerignore</code>, et tourne avec un utilisateur non-root (<code>appuser</code>). »</td>
+    </tr>
+    <tr>
+      <td><strong>2:30 – 3:45</strong><br>Compose</td>
+      <td><code>compose.yaml</code> + <code>proxy/default.conf</code> (ou <code>docker compose ps</code>)</td>
+      <td>« Avec Docker Compose, une commande lance toute la stack : Nginx devant, puis Streamlit, PostgreSQL et Redis. Seul le port 8000 de Nginx est exposé ; la base et le cache restent dans un réseau <code>backend</code> isolé avec des volumes nommés et des contrôles de santé. »</td>
+    </tr>
+    <tr>
+      <td><strong>3:45 – 5:15</strong><br>CI/CD</td>
+      <td><code>.github/workflows/ci.yml</code> (et <code>azure-pipelines.yml</code>)</td>
+      <td>« À chaque push ou PR, GitHub Actions teste le projet en parallèle sur Linux et Windows, Python 3.11 et 3.12, calcule la couverture et conserve les rapports même en cas d'échec. Sur <code>main</code>, le déploiement recette attend une approbation humaine puis l'image part sur Docker Hub via des secrets. »</td>
+    </tr>
+    <tr>
+      <td><strong>5:15 – 6:15</strong><br>Terraform</td>
+      <td><code>infra/main.tf</code> et <code>infra/modules/data_services/</code></td>
+      <td>« Enfin, Terraform décrit la même infrastructure en code avec un module réutilisable pour les données et trois workspaces (<code>dev</code>, <code>recette</code>, <code>prod</code>) sur des ports séparés. Le mot de passe passe par variable d'environnement, pas dans le dépôt. »</td>
+    </tr>
+    <tr>
+      <td><strong>6:15 – 6:45</strong><br>Conclusion</td>
+      <td>Retour sur le tableau récapitulatif (page 2 de ce PDF)</td>
+      <td>« Au final, les 9 TP fonctionnent ensemble sur une vraie application Python : le code est tracé, testé, sécurisé, conteneurisé et prêt à être déployé de façon reproductible. Merci, je suis prêt pour vos questions. »</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="warn-box">
+  <strong>Conseil pratique si le prof te demande une démonstration en direct :</strong>
+  montre en priorité <code>git status</code>, la page GitHub Actions (une exécution verte ou une PR
+  bloquée) et <code>docker compose ps</code>. Si tu n'as pas Docker Desktop lancé pendant la soutenance,
+  assume-le simplement : ouvre <code>compose.yaml</code> et ce schéma (page 6) pour expliquer le
+  fonctionnement. Mieux vaut être clair et honnête que de chercher une commande pendant 2 minutes.
+</div>
+
+<h3>Si on te demande « qu'est-ce qui a été testé automatiquement ? »</h3>
+<p>
+  Tu peux citer les vrais chiffres vérifiés localement sur ce projet :
+</p>
+<ul>
+  <li><strong>13 tests unitaires</strong> passent via <code>pytest</code> : intégrité des CSV, seuils de notes, absence de fuite de données (<code>G1</code>/<code>G2</code>), validation des saisies, existence des modèles, inférence complète (&lt; 3 s), et tests avec mocks du module PostgreSQL/Redis (<code>src/history_store.py</code>).</li>
+  <li><strong>Couverture mesurée</strong> : <strong>75 %</strong> sur les modules cœur de <code>src/</code> (rapport généré au format XML pour la CI et HTML lisible).</li>
+  <li><strong>Qualité syntaxique</strong> : <code>ruff</code> ne remonte aucune erreur sur le nouveau code, et les 3 fichiers YAML (<code>compose.yaml</code>, <code>ci.yml</code>, <code>azure-pipelines.yml</code>) sont valides.</li>
+  <li><strong>Vrai bug repéré grâce aux tests</strong> : les modèles <code>.joblib</code> avaient été enregistrés avec <code>scikit-learn 1.9.1</code>. Les tests ont détecté une incompatibilité avec la version <code>1.10.0</code> installée automatiquement ; on a donc figé <code>scikit-learn==1.9.1</code> dans <code>requirements.txt</code>.</li>
+</ul>
+
+<!-- ==================== PAGE 10 : FAQ & CHECKLIST ==================== -->
+<div class="page-break"></div>
+<div class="kicker">Dernière ligne droite</div>
+<h2>10. Questions probables du jury (réponses courtes)</h2>
+
+<div class="qa-item">
+  <div class="qa-q">1. Quelle est la différence entre une image Docker et un conteneur ?</div>
+  <p class="qa-a">L'image est le modèle figé (comme un fichier ISO ou un moule). Le conteneur est une instance qui tourne à partir de cette image. On peut lancer plusieurs conteneurs depuis une seule image.</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">2. Pourquoi mettre un utilisateur non-root (<code>USER appuser</code>) dans le Dockerfile ?</div>
+  <p class="qa-a">Par sécurité (moindre privilège). Si quelqu'un exploite une faille dans l'application, il n'aura pas les droits administrateur dans le conteneur.</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">3. Pourquoi copier <code>requirements.txt</code> avant le reste du code ?</div>
+  <p class="qa-a">Pour le cache Docker : les bibliothèques changent rarement, alors que le code change souvent. En les installant d'abord, une petite modif dans <code>app.py</code> ne relance pas tout le téléchargement.</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">4. À quoi sert un <code>.dockerignore</code> ?</div>
+  <p class="qa-a">Comme <code>.gitignore</code> pour Git : il empêche d'envoyer des fichiers inutiles ou sensibles (<code>.git</code>, <code>.env</code>, <code>docs/</code>, <code>tests/</code>) au moteur Docker lors du build.</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">5. Pourquoi deux réseaux (<code>frontend</code> et <code>backend</code>) dans Docker Compose ?</div>
+  <p class="qa-a">Pour isoler les données. Le serveur web Nginx n'a aucune raison de parler directement à PostgreSQL ou Redis : seule l'application Streamlit fait le lien entre les deux réseaux.</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">6. Pourquoi <code>depends_on</code> seul ne suffit pas pour la base de données ?</div>
+  <p class="qa-a">Par défaut, <code>depends_on</code> attend seulement que le conteneur démarre, pas que PostgreSQL soit prêt à accepter des connexions. On ajoute donc un <code>healthcheck</code> et <code>condition: service_healthy</code>.</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">7. Que se passe-t-il si on supprime le conteneur de la base de données ?</div>
+  <p class="qa-a">Avec un simple <code>docker compose down</code>, les données sont gardées dans le volume nommé <code>pgdata</code>. Seul <code>docker compose down -v</code> supprime aussi les volumes (et donc les données).</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">8. À quoi sert <code>if: always()</code> dans GitHub Actions ?</div>
+  <p class="qa-a">Normalement, si les tests échouent, les étapes suivantes s'arrêtent. Avec <code>if: always()</code>, le résumé et l'artefact des rapports sont quand même publiés pour qu'on puisse lire quel test a cassé.</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">9. Quelle est la différence entre une Variable et un Secret sur GitHub ?</div>
+  <p class="qa-a">Une variable (<code>vars.*</code>, ex. nom d'utilisateur Docker Hub) est lisible en clair. Un secret (<code>secrets.*</code>, ex. jeton d'accès) est chiffré et automatiquement masqué dans les logs.</p>
+</div>
+<div class="qa-item">
+  <div class="qa-q">10. Pourquoi le fichier <code>.tfstate</code> de Terraform ne doit-il jamais être sur Git ?</div>
+  <p class="qa-a">Il décrit l'état exact de l'infrastructure et peut contenir des mots de passe en clair, même quand la variable est marquée <code>sensitive = true</code>.</p>
+</div>
+
+<h2>Checklist rapide avant le jour J (10 minutes)</h2>
+<div class="two-col">
+  <div class="tip-box" style="margin-top:4px;">
+    <strong>Sur les sites web (comptes externes) :</strong><br>
+    ☐ Pousser la branche <code>feat/devops-complet</code> sur GitHub (ou fusionner dans <code>main</code>).<br>
+    ☐ Sur GitHub → <em>Settings → Branches</em> : protéger <code>main</code> (PR + check <code>Build (ubuntu-latest, Python 3.11)</code>).<br>
+    ☐ Créer l'environnement <code>recette</code> avec approbation.<br>
+    ☐ Ajouter <code>DOCKERHUB_USERNAME</code> (<code>mehdiamchiche</code>) et le jeton <code>DOCKERHUB_TOKEN</code>.<br>
+    ☐ Copier les kits Trello &amp; Confluence si une capture d'écran est demandée.
+  </div>
+  <div class="tip-box" style="margin-top:4px;">
+    <strong>Sur ton PC (avec Docker Desktop &amp; Terraform) :</strong><br>
+    ☐ <code>cp .env.example .env</code> (changer le mot de passe).<br>
+    ☐ <code>docker compose up -d --build</code> puis <code>docker compose ps</code>.<br>
+    ☐ Ouvrir <code>http://localhost:8000</code> (vérifier que <code>:8501</code> ne répond pas).<br>
+    ☐ Dans <code>infra/</code> : <code>export TF_VAR_db_password='...'</code><br>
+    ☐ <code>terraform init &amp;&amp; terraform fmt -check &amp;&amp; terraform validate &amp;&amp; terraform plan</code>.
+  </div>
+</div>
+
+<p class="small" style="margin-top:10px; text-align:center; color:#64748b;">
+  Note : ce guide accompagne le dépôt local <code>PredictionSystem</code> (branche <code>feat/devops-complet</code>).
+  Les détails techniques complets se trouvent dans <code>README.md</code> et <code>docs/</code>.
+</p>
+
+</body>
+</html>
