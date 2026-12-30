@@ -1,5 +1,5 @@
 """
-Application Web Streamlit — Prédiction des Performances Académiques (PFA EMSI 2025/2026)
+Application Web Streamlit — Prédiction des Performances Académiques (PFA EMSI 2026/2027)
 Interface 2027 Glassmorphique & Télémétrie Interactive
 Auteur : Amchich El mehdi (DSIC 5) | Encadrante : Mme FARIS SOPHIA
 """
@@ -125,7 +125,7 @@ def page_home() -> None:
         <section class="hero-2027 anim-enter">
             <div class="eyebrow-pill">
                 <span class="live-dot"></span>
-                PFA EMSI · DSIC 5 · Édition 2025–2026
+                PFA EMSI · DSIC 5 · Édition 2026–2027
             </div>
             <h1 class="hero-title">Anticiper la réussite académique par Machine Learning</h1>
             <p class="hero-subtitle">
@@ -574,7 +574,7 @@ def main() -> None:
                 <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.1rem; color:#F8FAFC;">EduPredict AI</span>
             </div>
             <div style="font-family:'Fira Code',monospace; font-size:0.72rem; color:#94A3B8;">
-                PFA EMSI · DSIC 5 · 2025/2026
+                PFA EMSI · DSIC 5 · 2026/2027
             </div>
         </div>
         """,

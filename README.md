@@ -1,5 +1,5 @@
 # Système de Prédiction des Performances Académiques par Machine Learning
-## Projet de Fin d'Année (PFA) — EMSI 2025/2026
+## Projet de Fin d'Année (PFA) — EMSI 2026/2027
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.9-orange.svg)
@@ -13,7 +13,7 @@ Ce projet consiste à concevoir, modéliser et développer une application d'int
 
 ## 👨‍🎓 Informations Générales & Encadrement
 * **Établissement :** École Marocaine des Sciences de l'Ingénieur (EMSI)
-* **Filière / Niveau :** Ingénierie DSIC — 5ème Année (2025/2026)
+* **Filière / Niveau :** Ingénierie DSIC — 5ème Année (2026/2027)
 * **Étudiant :** Amchich El mehdi
 * **Superviseur / Encadrante Académique :** Mme FARIS SOPHIA (sophiafaris833@gmail.com)
 * **Durée du Projet :** 7 semaines
