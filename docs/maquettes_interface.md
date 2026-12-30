@@ -1,5 +1,5 @@
 # MAQUETTES DE L'INTERFACE UTILISATEUR (WIREFRAMES & MOCKUPS)
-## PROJET DE FIN D'ANNÉE (PFA) — EMSI 2025/2026
+## PROJET DE FIN D'ANNÉE (PFA) — EMSI 2026/2027
 **Livrable :** Semaine 1 — Maquettes d'Interface  
 **Auteur :** Amchich El mehdi (DSIC — 5ème Année)  
 **Encadrante :** Mme FARIS SOPHIA  
@@ -21,7 +21,7 @@ L'application web est développée sous **Streamlit**. Elle est organisée selon
 ```
 +-----------------------------------------------------------------------------------+
 | 🏫 ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR (EMSI)                             |
-| 🎓 PFA 2025/2026 - DSIC 5ème Année | Étudiant : Amchich El mehdi                  |
+| 🎓 PFA 2026/2027 - DSIC 5ème Année | Étudiant : Amchich El mehdi                  |
 +-----------------------------------------------------------------------------------+
 | [Barre Latérale]      |                                                           |
 |                       |  ## 📚 Système de Prédiction des Performances Académiques |

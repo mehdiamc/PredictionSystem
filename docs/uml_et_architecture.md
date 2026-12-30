@@ -1,5 +1,5 @@
 # MODÉLISATION UML ET ARCHITECTURE LOGICIELLE
-## PROJET DE FIN D'ANNÉE (PFA) — EMSI 2025/2026
+## PROJET DE FIN D'ANNÉE (PFA) — EMSI 2026/2027
 **Livrable :** Semaine 1 — Spécification & Conception UML  
 **Auteur :** Amchich El mehdi (DSIC — 5ème Année)  
 **Encadrante :** Mme FARIS SOPHIA  

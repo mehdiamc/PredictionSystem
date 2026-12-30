@@ -1,6 +1,6 @@
 # RAPPORT TECHNIQUE D'ÉTAPE — SEMAINE 2
 ## PRÉPARATION, NETTOYAGE ET STRUCTURATION DES DONNÉES
-**Filière :** Ingénierie DSIC — 5ème Année (2025/2026)  
+**Filière :** Ingénierie DSIC — 5ème Année (2026/2027)  
 **Établissement :** École Marocaine des Sciences de l'Ingénieur (EMSI)  
 **Étudiant :** Amchich El mehdi  
 **Superviseur / Encadrante :** Mme FARIS SOPHIA  

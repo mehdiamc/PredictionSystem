@@ -30,7 +30,7 @@ notebook_cells = [
             "## Semaine 3 : Analyse Exploratoire des Données (EDA)\n",
             "\n",
             "**Établissement :** École Marocaine des Sciences de l'Ingénieur (EMSI)  \n",
-            "**Filière :** Ingénierie DSIC — 5ème Année (2025/2026)  \n",
+            "**Filière :** Ingénierie DSIC — 5ème Année (2026/2027)  \n",
             "**Étudiant :** Amchich El mehdi  \n",
             "**Encadrante Académique :** Mme FARIS SOPHIA  \n",
             "\n",

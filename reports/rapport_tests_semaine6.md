@@ -1,6 +1,6 @@
 # RAPPORT DE TESTS ET VALIDATION — SEMAINE 6
 ## APPLICATION WEB STREAMLIT & PIPELINE D'INFÉRENCE
-**Projet de Fin d'Année (PFA) — EMSI DSIC 5ème Année (2025/2026)**  
+**Projet de Fin d'Année (PFA) — EMSI DSIC 5ème Année (2026/2027)**  
 **Étudiant :** Amchich El mehdi | **Encadrante :** Mme FARIS SOPHIA  
 
 ---

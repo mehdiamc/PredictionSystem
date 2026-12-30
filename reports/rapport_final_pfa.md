@@ -2,7 +2,7 @@
 ## Développement d'un Système de Prédiction des Performances Académiques par Machine Learning
 
 **Établissement :** École Marocaine des Sciences de l'Ingénieur (EMSI)  
-**Filière / Niveau :** Ingénierie DSIC — 5ème Année (2025–2026)  
+**Filière / Niveau :** Ingénierie DSIC — 5ème Année (2026–2027)  
 **Étudiant :** Amchich El mehdi  
 **Encadrante Académique :** Mme FARIS SOPHIA (`sophiafaris833@gmail.com`)  
 **Durée du Projet :** 7 Semaines  

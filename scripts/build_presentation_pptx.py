@@ -34,7 +34,7 @@ def add_title_slide(prs):
     stf = sub_box.text_frame
     stf.word_wrap = True
     lines = [
-        ("Projet de Fin d'Année (PFA) — 2025/2026", 20, True, ACCENT),
+        ("Projet de Fin d'Année (PFA) — 2026/2027", 20, True, ACCENT),
         ("École Marocaine des Sciences de l'Ingénieur (EMSI) | Filière DSIC — 5ème Année", 16, False, DARK),
         ("", 12, False, DARK),
         ("Présenté par : Amchich El mehdi", 16, True, DARK),
@@ -49,7 +49,7 @@ def add_title_slide(prs):
         par.space_after = Pt(6)
 
 
-def add_bullets_slide(prs, title, bullets, footer="PFA EMSI 2025/2026 — Amchich El mehdi"):
+def add_bullets_slide(prs, title, bullets, footer="PFA EMSI 2026/2027 — Amchich El mehdi"):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     tbox = slide.shapes.add_textbox(Inches(0.6), Inches(0.4), Inches(12.1), Inches(0.8))
     p = tbox.text_frame.paragraphs[0]

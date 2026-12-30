@@ -1,5 +1,5 @@
 # CAHIER DES CHARGES ET SPÉCIFICATIONS TECHNIQUES
-## PROJET DE FIN D'ANNÉE (PFA) — 2025/2026
+## PROJET DE FIN D'ANNÉE (PFA) — 2026/2027
 **Filière :** DSIC — 5ème Année  
 **Établissement :** École Marocaine des Sciences de l'Ingénieur (EMSI)  
 **Étudiant :** Amchich El mehdi  
